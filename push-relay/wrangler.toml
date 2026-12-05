@@ -11,3 +11,9 @@ crons = ["*/30 * * * *"]
 # [[kv_namespaces]]
 # binding = "PUTPUT_KV"
 # id = "<YOUR_KV_NAMESPACE_ID>"
+
+# Non-secret VAPID settings. Generate keys: npx web-push generate-vapid-keys
+# Then: wrangler secret put VAPID_PRIVATE_KEY
+[vars]
+VAPID_PUBLIC_KEY = ""
+VAPID_SUBJECT = "mailto:you@example.com"

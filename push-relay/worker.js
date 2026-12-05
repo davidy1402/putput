@@ -3,11 +3,14 @@
  * Cloudflare Worker (Pure Web Crypto, 0 Dependencies)
  */
 
-const VAPID = {
-  publicKey: 'BESInMhTogu5qLjgz9f8jyMhG2pQRBGYU12USMTFJXrel-L1Ubm-8IQF_MO3lLmREp1_anGdOf1K7Msc-wq4g-g',
-  privateKey: 'REMOVED-VAPID-PRIVATE-KEY',
-  subject: 'mailto:david@davidyong.dev'
-};
+// VAPID keys come from Worker env: set with `wrangler secret put VAPID_PRIVATE_KEY`,
+// and VAPID_PUBLIC_KEY / VAPID_SUBJECT (see wrangler.toml [vars]).
+function getVapid(env) {
+  if (!env.VAPID_PUBLIC_KEY || !env.VAPID_PRIVATE_KEY || !env.VAPID_SUBJECT) {
+    throw new Error('Missing VAPID_PUBLIC_KEY / VAPID_PRIVATE_KEY / VAPID_SUBJECT');
+  }
+  return { publicKey: env.VAPID_PUBLIC_KEY, privateKey: env.VAPID_PRIVATE_KEY, subject: env.VAPID_SUBJECT };
+}
 
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
@@ -34,7 +37,7 @@ function uint8ToBase64Url(u8) {
   return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 }
 
-async function createVapidJwt(audience) {
+async function createVapidJwt(audience, VAPID) {
   const pubBytes = base64UrlToUint8(VAPID.publicKey);
   const x = uint8ToBase64Url(pubBytes.slice(1, 33));
   const y = uint8ToBase64Url(pubBytes.slice(33, 65));
@@ -145,10 +148,10 @@ async function encryptPayload(subscription, payloadText) {
   return body;
 }
 
-async function sendWebPush(subscription, payloadObj) {
+async function sendWebPush(subscription, payloadObj, VAPID) {
   const endpointUrl = new URL(subscription.endpoint);
   const audience = endpointUrl.origin;
-  const jwt = await createVapidJwt(audience);
+  const jwt = await createVapidJwt(audience, VAPID);
   const encryptedBody = await encryptPayload(subscription, JSON.stringify(payloadObj));
 
   const res = await fetch(subscription.endpoint, {
@@ -212,7 +215,7 @@ export default {
       return new Response(JSON.stringify({
         service: 'PutPut Web Push Relay',
         status: 'online',
-        vapidPublicKey: VAPID.publicKey,
+        vapidPublicKey: env.VAPID_PUBLIC_KEY,
         time: new Date().toISOString()
       }), {
         headers: { ...CORS_HEADERS, 'Content-Type': 'application/json' }
@@ -242,7 +245,7 @@ export default {
           await new Promise((r) => setTimeout(r, delaySeconds * 1000));
         }
 
-        const result = await sendWebPush(subscription, pushPayload);
+        const result = await sendWebPush(subscription, pushPayload, getVapid(env));
         return new Response(JSON.stringify({
           success: result.ok,
           apnsStatus: result.status,
@@ -310,7 +313,7 @@ export default {
         const data = JSON.parse(dataStr);
         if (data.nextRemindAt && data.nextRemindAt <= now) {
           const pushPayload = generateReminderMessage(data, now);
-          await sendWebPush(data.subscription, pushPayload);
+          await sendWebPush(data.subscription, pushPayload, getVapid(env));
 
           // Throttle: Next reminder in 24 hours if still unlogged
           data.nextRemindAt = now + 24 * 3600000;

@@ -1173,7 +1173,7 @@
       <div id="cloudSignedInStep" style="display:none;margin-top:12px;">
         <div class="cloud-status-row" style="margin-bottom:12px;">
           <span class="cloud-status-dot" id="cloudStatusDot"></span>
-          <span id="cloudAccountText" style="font-weight:500;color:var(--ink);">已连接个人云端: user@example.com</span>
+          <span id="cloudAccountText" style="font-weight:500;color:var(--ink);">已连接云端</span>
         </div>
         <div class="data-btns">
           <button id="cloudSyncNowBtn" class="data-primary">立即同步</button>
@@ -1182,15 +1182,15 @@
       </div>
 
       <div id="cloudLoginStep" style="display:none;margin-top:12px;">
-        <div class="data-hint" style="color:var(--warn);margin-bottom:8px;">云端未连接，可重新连接：</div>
-        <div class="data-btns">
-          <button id="cloudDirectLoginBtn" class="data-primary">连接个人云端</button>
+        <div class="data-hint" style="color:var(--warn);margin-bottom:8px;">云端未连接。先在「高级与调试工具」填入你自己的 Supabase 配置，再登录：</div>
+        <input type="email" id="cloudEmailInput" class="dt-input" placeholder="you@example.com" autocapitalize="off" autocorrect="off">
+        <input type="password" id="cloudPasswordInput" class="dt-input" placeholder="输入密码" autocomplete="current-password" style="margin-top:8px;">
+        <div class="data-btns" style="margin-top:8px;">
+          <button id="cloudDirectLoginBtn" class="data-primary">登录 / 注册</button>
         </div>
         <details style="margin-top:12px;font-size:12px;color:var(--sub);">
           <summary style="cursor:pointer;">邮箱验证码登录</summary>
           <div style="margin-top:10px;">
-            <input type="email" id="cloudEmailInput" class="dt-input" placeholder="you@example.com" value="user@example.com" autocapitalize="off" autocorrect="off">
-            <input type="password" id="cloudPasswordInput" class="dt-input" placeholder="输入密码" value="REMOVED-PASSWORD" autocomplete="current-password" style="margin-top:8px;">
             <div class="data-btns" style="margin-top:8px;">
               <button id="cloudSendOtpBtn">发送邮箱验证码</button>
             </div>
@@ -1242,7 +1242,7 @@
 
         <div id="relayConfigPanel" style="display:none;margin-top:10px;padding:8px;border-radius:8px;background:var(--cell);">
           <label class="field-label" style="font-size:11px;margin-top:0;">中继服务器 URL (Cloudflare Worker):</label>
-          <input type="url" id="relayUrlInput" placeholder="https://putput-push-relay.davidyongjiawei.workers.dev" style="width:100%;margin-top:4px;padding:6px 8px;font-size:11.5px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);box-sizing:border-box;">
+          <input type="url" id="relayUrlInput" placeholder="https://your-push-relay.your-account.workers.dev" style="width:100%;margin-top:4px;padding:6px 8px;font-size:11.5px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);box-sizing:border-box;">
           <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px;">
             <button id="saveRelayBtn" class="data-primary" style="font-size:11px;padding:4px 8px;">保存</button>
           </div>
@@ -1257,7 +1257,7 @@
             <input type="text" id="cloudKeyInput" class="dt-input" style="font-size:11.5px;padding:6px 8px;" placeholder="eyJhbGc..." autocapitalize="off" autocorrect="off">
             <div class="data-btns" style="margin-top:8px;">
               <button id="cloudSaveCfgBtn" class="data-primary" style="font-size:11px;padding:4px 8px;">保存配置</button>
-              <button id="cloudRestoreDefaultCfgBtn" style="font-size:11px;padding:4px 8px;">恢复默认</button>
+              <button id="cloudRestoreDefaultCfgBtn" style="font-size:11px;padding:4px 8px;">清除配置</button>
             </div>
           </div>
         </details>
@@ -2678,9 +2678,10 @@ const CLOUD_SESSION_KEY = 'bm_cloud_session';
 const CLOUD_LAST_SYNC_KEY = 'bm_cloud_last_sync';
 const CLOUD_TOMBSTONES_KEY = 'bm_cloud_tombstones';
 
+// Fill these in the app (Advanced -> Custom Supabase backend). Never commit real keys.
 const DEFAULT_CLOUD_CFG = {
-  url: 'https://fdfpyryqncdtkawbcrxw.supabase.co',
-  anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZkZnB5cnlxbmNkdGthd2Jjcnh3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODUzMDk0NTksImV4cCI6MjEwMDg4NTQ1OX0.qIbcBJ0r51jW9A4VmzMx2i6qAdQssf44T1bJsL36yxI'
+  url: '',
+  anonKey: ''
 };
 
 const CloudSync = {
@@ -2728,10 +2729,10 @@ const CloudSync = {
     catch(_){ return res.statusText; }
   },
 
-  async signInDirect(email = 'user@example.com', password = 'REMOVED-PASSWORD'){
+  async signInDirect(email, password){
     if(!email || !password) throw new Error('请输入完整的邮箱与密码');
     if(!this.cfg || !this.cfg.url || !this.cfg.anonKey){
-      this.cfg = DEFAULT_CLOUD_CFG;
+      throw new Error('请先在「高级与调试工具 → 自定义 Supabase 后端」填写 URL 和 anon key');
     }
     const authUrl = `${this.cfg.url}/auth/v1/token?grant_type=password`;
     let res = await fetch(authUrl, {
@@ -2779,13 +2780,7 @@ const CloudSync = {
       this.fullSync();
       return;
     }
-    try {
-      await this.signInDirect('user@example.com', 'REMOVED-PASSWORD');
-      if(typeof renderCloudStep === 'function') renderCloudStep();
-      this.fullSync();
-    } catch(err) {
-      console.warn('Auto direct sign-in failed:', err);
-    }
+    // No stored credentials: user signs in manually via the login form.
   },
 
   async sendOtp(email){
@@ -2990,7 +2985,7 @@ function renderCloudStep(){
     if(loginStep) loginStep.style.display = 'none';
     if(signedInStep) signedInStep.style.display = 'block';
     const accEl = document.getElementById('cloudAccountText');
-    if(accEl) accEl.textContent = '已连接个人云端: ' + (CloudSync.session.email || 'user@example.com');
+    if(accEl) accEl.textContent = '已连接云端: ' + (CloudSync.session.email || '');
     CloudSync.updateUI('idle');
   }
 }
@@ -3013,11 +3008,9 @@ function setupCloudUI(){
   if(restoreDefaultBtn){
     restoreDefaultBtn.onclick = ()=>{
       CloudSync.clearCfg();
-      CloudSync.cfg = DEFAULT_CLOUD_CFG;
-      localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify(DEFAULT_CLOUD_CFG));
+      CloudSync.cfg = { ...DEFAULT_CLOUD_CFG };
       renderCloudStep();
-      CloudSync.autoSignInDirect();
-      alert('已恢复为默认 Supabase 配置');
+      alert('已清除 Supabase 配置');
     };
   }
 
@@ -3076,11 +3069,15 @@ function setupCloudUI(){
     directBtn.onclick = async ()=>{
       directBtn.disabled = true; directBtn.textContent = '连接中…';
       try{
-        await CloudSync.autoSignInDirect();
+        const email = document.getElementById('cloudEmailInput').value.trim();
+        const pw = document.getElementById('cloudPasswordInput').value;
+        await CloudSync.signInDirect(email, pw);
+        renderCloudStep();
+        CloudSync.fullSync();
       }catch(err){
         alert('连接失败:\n' + formatCloudError(err));
       }
-      directBtn.disabled = false; directBtn.textContent = '一键重连个人云端';
+      directBtn.disabled = false; directBtn.textContent = '登录 / 注册';
     };
   }
 
@@ -3110,7 +3107,7 @@ const NOTIF_THROTTLE_KEY = 'bm_last_notif_ts';
 const VAPID_PUBLIC_KEY = 'BESInMhTogu5qLjgz9f8jyMhG2pQRBGYU12USMTFJXrel-L1Ubm-8IQF_MO3lLmREp1_anGdOf1K7Msc-wq4g-g';
 const PUSH_SUB_KEY = 'putput_push_subscription';
 const PUSH_RELAY_KEY = 'putput_push_relay_url';
-const DEFAULT_PUSH_RELAY_URL = 'https://putput-push-relay.davidyongjiawei.workers.dev';
+const DEFAULT_PUSH_RELAY_URL = ''; // set in app: Advanced -> 配置中继
 
 function urlBase64ToUint8Array(base64String) {
   const padding = '='.repeat((4 - base64String.length % 4) % 4);

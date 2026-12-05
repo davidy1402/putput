@@ -18,10 +18,14 @@ const { execSync } = require('child_process');
 const webpush = require('web-push');
 
 const VAPID = {
-  publicKey: 'BESInMhTogu5qLjgz9f8jyMhG2pQRBGYU12USMTFJXrel-L1Ubm-8IQF_MO3lLmREp1_anGdOf1K7Msc-wq4g-g',
-  privateKey: 'REMOVED-VAPID-PRIVATE-KEY',
-  subject: 'mailto:david@davidyong.dev'
+  publicKey: process.env.VAPID_PUBLIC_KEY,
+  privateKey: process.env.VAPID_PRIVATE_KEY,
+  subject: process.env.VAPID_SUBJECT || 'mailto:you@example.com'
 };
+if (!VAPID.publicKey || !VAPID.privateKey) {
+  console.error('Set VAPID_PUBLIC_KEY and VAPID_PRIVATE_KEY (generate: npx web-push generate-vapid-keys)');
+  process.exit(1);
+}
 
 webpush.setVapidDetails(
   VAPID.subject,
