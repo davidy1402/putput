@@ -19,7 +19,7 @@ Built with pure Vanilla JavaScript and zero external dependencies.
 - **Weekly Analytics & 14-Day Chart**: Real-time stat cards tracking 7-day frequency, average interval, average duration, and an interactive 14-day bar chart.
 - **Offline PWA Support**: `Cache-First` Service Worker strategy ensuring full functionality in zero-signal environments (e.g. restrooms).
 - **Add to Home Screen (A2HS)**: Web App Manifest with standalone display mode, warm-tone maskable icons, and non-intrusive in-app install prompt.
-- **Local-First, Cloud-Optional**: Data lives in `localStorage` by default (zero server, zero telemetry), with one-click JSON backup/restore, CSV export, and complete data reset. Optionally connect your own free Supabase project for automatic cloud sync across devices (see [Cloud Sync](#cloud-sync-optional) below).
+- **Private by account**: Sign in with Google; each user only ever sees their own records (enforced by Row Level Security in your own Supabase project). Works offline with a per-user on-device cache and syncs when online. One-click JSON backup/restore, CSV export (see [Accounts & Setup](#accounts--setup)).
 
 ---
 
@@ -28,11 +28,11 @@ Built with pure Vanilla JavaScript and zero external dependencies.
 - **Core Engine:** Vanilla JavaScript (ES6+, 0 dependencies, pure native DOM)
 - **PWA Architecture:** Service Worker (`Cache-First` caching for same-origin assets, network passthrough for cross-origin sync calls, versioned cache cleanup `bm-tracker-v4`), Web App Manifest
 - **Styling & Layout:** Native CSS3 with CSS Tokens, Flexbox, CSS Grid, custom warm color palette (`#a97452`, `#f6f4f0`, `#f0e2d6`)
-- **Persistence:** Web Storage API (`localStorage` keys: `bm_tracker_records_v2`, `bm_tracker_active_timer`) with optional cloud sync to a user-owned Supabase project (see Cloud Sync)
+- **Persistence:** Per-user on-device cache (`localStorage`) synced to a user-owned Supabase Postgres table; auth via Supabase + Google OAuth
 
 ---
 
-## Quick Start (Local Mode)
+## Quick Start
 
 No build tools, Node modules, or compilation required: runs natively in any modern web browser:
 
@@ -46,7 +46,7 @@ cd loglog
 python3 -m http.server 8080 --bind 127.0.0.1
 ```
 
-Open `http://127.0.0.1:8080/` (or `index.html`) in your browser.
+Then follow [Accounts & Setup](#accounts--setup) to create `config.js`, and open `http://127.0.0.1:8080/` in your browser.
 
 ---
 
@@ -65,46 +65,30 @@ Open `http://127.0.0.1:8080/` (or `index.html`) in your browser.
 
 ## Data & Privacy
 
-- **Local Storage by Default:** All health records and timer states are persisted in `localStorage` and never leave the device unless you explicitly opt in to cloud sync below.
+- **Your data, your project:** Records live in your own Supabase project and are readable only by the account that created them. Nothing is sent to anyone else.
 - **Export Capabilities:** Export your full history as a standard `.csv` file at any time for personal backup or medical consultation, or a `.json` backup that can be re-imported.
-- **Zero Network Leakage (offline mode):** With cloud sync off, there are no background API calls, third-party analytics scripts, or external fonts.
+- **No third-party tracking:** No analytics scripts or external fonts; the only network calls go to your Supabase project (and your push relay, if you set one up).
 
 ---
 
-## Cloud Sync (optional)
+## Accounts & Setup
 
-By default all data stays on-device: great for privacy, but it means a lost/broken/reset phone loses everything. Cloud Sync is an **opt-in** feature that backs your records up to **your own** free [Supabase](https://supabase.com) project, so nothing is lost even if the device is. It does not use any PutPut-operated server: you own the database.
+PutPut signs users in with **Google only**. Each user's records are stored in their own account and the database refuses to show one user's rows to anyone else (Row Level Security). You host your own Supabase project, about 10 minutes of setup:
 
-### Setup (about 2 minutes)
-
-1. Create a free account at [supabase.com](https://supabase.com) and create a new project.
-2. In the project's **SQL Editor**, run:
-   ```sql
-   create table bm_records (
-     id text primary key,
-     user_id uuid not null default auth.uid() references auth.users(id),
-     ts bigint not null,
-     duration bigint,
-     bristol int,
-     amount text, color text, smell text, feel text,
-     symptoms jsonb, mood text, place text, note text,
-     updated_at bigint not null default (extract(epoch from now())*1000)::bigint
-   );
-   alter table bm_records enable row level security;
-   create policy "owner access" on bm_records for all
-     using (auth.uid() = user_id) with check (auth.uid() = user_id);
-   ```
-3. In **Project Settings → API**, copy the **Project URL** and **anon public key**.
-4. In the app, open the **云端同步 (Cloud Sync)** card on the settings screen, paste both values, then sign in with your email & password or email verification code.
-
-Once signed in, every new/edited/deleted record automatically syncs in the background (debounced), and pulls happen on load, on reconnect, and periodically. The same Supabase project + email can be used from another device/browser to pull the same data down.
+1. **Supabase project:** create a free project at [supabase.com](https://supabase.com).
+2. **Database:** in **SQL Editor**, run [`supabase/setup.sql`](supabase/setup.sql). It creates the table and the per-user policies.
+3. **Google sign-in:**
+   - In Google Cloud Console create an **OAuth client ID** (type *Web application*) and add `https://<project-ref>.supabase.co/auth/v1/callback` as an authorized redirect URI.
+   - In Supabase **Authentication → Providers → Google**, enable it and paste the Client ID and Secret.
+   - In **Authentication → Providers → Email**, turn the provider **off** so Google is the only way in.
+   - In **Authentication → URL Configuration → Redirect URLs**, add the address you open the app at (for example `http://localhost:8080/`).
+4. **App config:** edit `config.js` and put in your own `supabaseUrl` and `supabaseAnonKey` (Project Settings → API). The anon key is public by design, so `config.js` is committed so that GitHub Pages can serve it. If you fork this repo, replace the values with your own project.
+5. **Run it:** serve the folder over HTTP(S) and open it.
 
 Notes:
-- The URL and anon key are stored only in this browser's `localStorage`; they are sent only to the Supabase URL you configured.
-- The anon key is meant to be public: access is enforced by the Row Level Security policy above (`auth.uid() = user_id`), not by keeping the key secret.
-- Turning Cloud Sync off (or never configuring it) leaves the app fully offline/local, exactly as before.
-
----
+- The anon key is meant to be public; protection comes from the policies in `setup.sql`, not from hiding the key.
+- Records are cached on the device per user, so a second Google account on the same phone never sees the first one's data. Signing out clears the cache on that device (the cloud copy stays).
+- Lock-screen reminders are optional: deploy `push-relay/` to Cloudflare Workers, set `VAPID_PRIVATE_KEY` with `wrangler secret put`, and fill `pushRelayUrl` and `vapidPublicKey` in `config.js`.
 
 ## Medical Disclaimer
 

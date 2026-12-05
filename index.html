@@ -8,949 +8,32 @@
 <!-- PWA Manifest & Theme -->
 <link rel="manifest" href="manifest.json?v=2">
 <link rel="icon" type="image/png" href="icon-v2-192.png">
-<meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f3ede3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171310" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
 
 
 <!-- iOS Home Screen Support -->
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="PutPut">
 <link rel="apple-touch-icon" href="apple-touch-icon-v2.png">
 
-<style>
-  :root{
-    --bg-base:#f2f2f7;
-    --card:rgba(255, 255, 255, 0.76);
-    --card-solid:#ffffff;
-    --card-border:rgba(255, 255, 255, 0.85);
-    --glass-blur:blur(28px) saturate(190%);
-    
-    --ink:#1c1c1e;
-    --ink-secondary:#3a3a3c;
-    --sub:#8e8e93;
-    --sub-light:#aeaeb2;
-    
-    --accent:#007aff;
-    --accent-strong:#0062cc;
-    --accent-light:rgba(0, 122, 255, 0.08);
-    --accent-pill:rgba(0, 122, 255, 0.12);
-    
-    --line:rgba(60, 60, 67, 0.12);
-    --cell:rgba(120, 120, 128, 0.08);
-    --bar:#3a3a3c;
-    
-    --good:#34c759;
-    --warn:#ff9500;
-    --bad:#ff3b30;
-    
-    --banner-good:rgba(52, 199, 89, 0.12);
-    --banner-warn:rgba(255, 149, 0, 0.12);
-    --banner-bad:rgba(255, 59, 48, 0.12);
-    --tag-warn-bg:rgba(255, 59, 48, 0.12);
-    
-    --tabbar-bg:linear-gradient(135deg, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0.40) 100%);
-    --tabbar-border:rgba(255, 255, 255, 0.88);
-    --tabbar-blur:blur(44px) saturate(230%) brightness(1.06);
-    --tabbar-shadow:inset 0 1.5px 2px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 1.5px 0 rgba(255, 255, 255, 0.40), 0 20px 48px -6px rgba(0, 0, 0, 0.10), 0 10px 24px -4px rgba(0, 122, 255, 0.08), 0 1px 3px 0 rgba(0, 0, 0, 0.04);
-    --tabbar-active-bg:linear-gradient(135deg, rgba(0, 122, 255, 0.18) 0%, rgba(0, 122, 255, 0.07) 100%);
-    --tabbar-active-border:rgba(0, 122, 255, 0.25);
-    --tabbar-active-shadow:inset 0 1.2px 1.5px 0 rgba(255, 255, 255, 0.95), 0 4px 16px -2px rgba(0, 122, 255, 0.25);
-
-    --radius-xl:24px;
-    --radius-lg:20px;
-    --radius-md:14px;
-    --radius-sm:10px;
-    
-    --shadow-card:0 4px 20px 0 rgba(0, 0, 0, 0.04), 0 1px 2px 0 rgba(0, 0, 0, 0.02);
-    --shadow-float:0 12px 36px 0 rgba(0, 0, 0, 0.09), 0 2px 6px 0 rgba(0, 0, 0, 0.03);
-    --shadow-btn:0 4px 14px rgba(0, 122, 255, 0.28);
-    --ease-spring:cubic-bezier(0.34, 1.56, 0.64, 1);
-    --ease-out:cubic-bezier(0.25, 1, 0.5, 1);
-  }
-
-  @media (prefers-color-scheme: dark){
-    :root{
-      --bg-base:#000000;
-      --card:rgba(28, 28, 30, 0.75);
-      --card-solid:#1c1c1e;
-      --card-border:rgba(255, 255, 255, 0.12);
-      --glass-blur:blur(30px) saturate(200%);
-      
-      --ink:#f2f2f7;
-      --ink-secondary:#d1d1d6;
-      --sub:#8e8e93;
-      --sub-light:#636366;
-      
-      --accent:#0a84ff;
-      --accent-strong:#409cff;
-      --accent-light:rgba(10, 132, 255, 0.16);
-      --accent-pill:rgba(10, 132, 255, 0.22);
-      
-      --line:rgba(84, 84, 88, 0.35);
-      --cell:rgba(120, 120, 128, 0.2);
-      --bar:#8e8e93;
-      
-      --good:#30d158;
-      --warn:#ff9f0a;
-      --bad:#ff453a;
-      
-      --banner-good:rgba(48, 209, 88, 0.16);
-      --banner-warn:rgba(255, 159, 10, 0.16);
-      --banner-bad:rgba(255, 69, 58, 0.18);
-      --tag-warn-bg:rgba(255, 69, 58, 0.20);
-      
-      --tabbar-bg:linear-gradient(135deg, rgba(28, 28, 36, 0.58) 0%, rgba(14, 14, 18, 0.36) 100%);
-      --tabbar-border:rgba(255, 255, 255, 0.18);
-      --tabbar-blur:blur(48px) saturate(220%) brightness(1.02);
-      --tabbar-shadow:inset 0 1.5px 2px 0 rgba(255, 255, 255, 0.32), inset 0 -1px 1.5px 0 rgba(0, 0, 0, 0.65), 0 24px 56px -4px rgba(0, 0, 0, 0.8), 0 12px 32px -4px rgba(10, 132, 255, 0.18), 0 1px 4px 0 rgba(0, 0, 0, 0.5);
-      --tabbar-active-bg:linear-gradient(135deg, rgba(10, 132, 255, 0.36) 0%, rgba(10, 132, 255, 0.16) 100%);
-      --tabbar-active-border:rgba(10, 132, 255, 0.40);
-      --tabbar-active-shadow:inset 0 1.2px 1.5px 0 rgba(255, 255, 255, 0.42), 0 4px 18px -2px rgba(10, 132, 255, 0.45);
-
-      --shadow-card:0 8px 32px 0 rgba(0, 0, 0, 0.45);
-      --shadow-float:0 16px 40px 0 rgba(0, 0, 0, 0.6);
-      --shadow-btn:0 4px 16px rgba(10, 132, 255, 0.4);
-    }
-  }
-
-  *{box-sizing:border-box;}
-  html{-webkit-text-size-adjust:100%;touch-action:pan-x pan-y;}
-  body{touch-action:pan-x pan-y;}
-  body{
-    margin:0;
-    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Segoe UI",system-ui,sans-serif;
-    background-color:var(--bg-base);
-    color:var(--ink);
-    min-height:100vh;
-    padding:24px 18px calc(96px + env(safe-area-inset-bottom,0px));
-    -webkit-font-smoothing:antialiased;
-    text-rendering:optimizeLegibility;
-    transition:background .3s var(--ease-out), color .3s var(--ease-out);
-  }
-
-  .wrap{max-width:520px;margin:0 auto;}
-  h1{font-size:25px;font-weight:700;letter-spacing:-0.025em;margin:0 0 6px;}
-  .sub{color:var(--sub);font-size:13px;margin-bottom:22px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
-
-  button{font-family:inherit;-webkit-tap-highlight-color:transparent;}
-  :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:12px;}
-
-  .card{
-    background:var(--card);
-    backdrop-filter:var(--glass-blur);
-    -webkit-backdrop-filter:var(--glass-blur);
-    border-radius:var(--radius-lg);
-    padding:24px 22px;
-    margin-bottom:20px;
-    box-shadow:var(--shadow-card);
-    border:1px solid var(--card-border);
-    animation:cardIn .5s var(--ease-out) both;
-  }
-
-  .since-label{font-size:13px;color:var(--sub);font-weight:500;}
-  .since-value{
-    font-size:38px;
-    font-weight:800;
-    letter-spacing:-0.035em;
-    margin:4px 0 2px;
-    font-variant-numeric:tabular-nums;
-  }
-  .since-time{font-size:12px;color:var(--sub);}
-
-  /* timer */
-  .timer-box{text-align:center;padding:14px 0 4px;}
-  .timer-display{
-    font-size:48px;font-weight:800;font-variant-numeric:tabular-nums;
-    letter-spacing:0.02em;color:var(--ink);
-    animation:breathe 3.4s var(--ease-out) infinite;
-  }
-  .timer-hint{
-    font-size:12px;color:var(--sub);margin-top:4px;
-    display:inline-flex;align-items:center;gap:6px;
-  }
-  .timer-hint::before{
-    content:'';width:7px;height:7px;border-radius:50%;background:var(--bad);
-    animation:pulseDot 1.4s var(--ease-out) infinite;
-  }
-
-  .log-btn{
-    width:100%;
-    padding:16px;
-    background:linear-gradient(180deg, #007aff 0%, #0062cc 100%);
-    color:#fff;
-    border:none;
-    border-radius:9999px;
-    font-size:17px;
-    font-weight:600;
-    letter-spacing:0.01em;
-    cursor:pointer;
-    margin-top:18px;
-    box-shadow:var(--shadow-btn);
-    transition:transform .18s var(--ease-spring), box-shadow .2s var(--ease-out), filter .2s var(--ease-out);
-  }
-  .log-btn.stop{
-    background:linear-gradient(180deg, #ff453a 0%, #d70015 100%);
-    box-shadow:inset 0 1px 1px rgba(255,255,255,0.4), 0 6px 20px rgba(255,59,48,0.35);
-  }
-  .log-btn:hover{filter:brightness(1.04);}
-  .log-btn:active{transform:scale(0.97);box-shadow:0 2px 8px rgba(10,132,255,0.25);}
-
-  .manual-link{
-    display:block;
-    text-align:center;
-    font-size:12.5px;
-    color:var(--sub);
-    margin-top:12px;
-    cursor:pointer;
-    text-decoration:none;
-    transition:color .2s var(--ease-out);
-  }
-  .manual-link:hover{color:var(--accent);}
-  .manual-link:active{opacity:0.6;}
-
-  .cancel-timer-btn{
-    display:block;
-    width:fit-content;
-    margin:10px auto 0;
-    padding:8px 18px;
-    background:none;
-    border:none;
-    color:var(--bad);
-    font-size:12.5px;
-    font-weight:500;
-    cursor:pointer;
-    border-radius:9999px;
-    transition:opacity .2s var(--ease-out), transform .18s var(--ease-spring);
-  }
-  .cancel-timer-btn:active{opacity:0.6;transform:scale(0.96);}
-
-  .panel{display:none;margin-top:18px;}
-  .panel.open{display:block;animation:panelIn .42s var(--ease-out) both;}
-  .field-label{font-size:12.5px;font-weight:600;letter-spacing:0.02em;color:var(--sub);margin-bottom:4px;display:block;margin-top:22px;text-transform:none;}
-  .field-label:first-child{margin-top:0;}
-  .field-hint{font-size:11.5px;color:var(--sub);line-height:1.45;margin-bottom:9px;margin-top:0;}
-
-  .duration-fields{display:flex;gap:12px;width:100%;}
-  .duration-field{flex:1;min-width:0;display:flex;align-items:center;gap:8px;}
-  .duration-field input{
-    width:100%;min-width:0;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;
-    font-size:14px;font-family:inherit;background:var(--card);color:var(--ink);
-    font-variant-numeric:tabular-nums;
-  }
-  .duration-field input:focus{outline:none;border-color:var(--accent);}
-  .duration-field span{font-size:12.5px;color:var(--sub);flex-shrink:0;}
-
-  .bristol-list{display:flex;flex-direction:column;gap:10px;}
-  .quick-log-btn{
-    width:100%;
-    padding:14px 20px;
-    border-radius:9999px;
-    border:1px solid var(--card-border);
-    background:var(--card);
-    backdrop-filter:var(--glass-blur);
-    -webkit-backdrop-filter:var(--glass-blur);
-    color:var(--ink);
-    font-size:13.5px;
-    font-weight:600;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:8px;
-    cursor:pointer;
-    margin-bottom:20px;
-    box-shadow:var(--shadow-card);
-    transition:transform .16s var(--ease-spring), border-color .2s var(--ease-out), background .2s var(--ease-out), box-shadow .2s var(--ease-out);
-  }
-  .quick-log-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-light);}
-  .quick-log-btn:active{transform:scale(0.98);}
-
-  .bristol-card{
-    display:flex;
-    align-items:center;
-    gap:14px;
-    padding:14px 16px;
-    border:1px solid var(--card-border);
-    border-radius:18px;
-    cursor:pointer;
-    background:var(--card);
-    backdrop-filter:var(--glass-blur);
-    -webkit-backdrop-filter:var(--glass-blur);
-    box-shadow:0 1px 4px rgba(0,0,0,0.02);
-    transition:transform .16s var(--ease-spring), border-color .2s var(--ease-out), background .2s var(--ease-out), box-shadow .2s var(--ease-out);
-  }
-  .bristol-card:active{transform:scale(0.985);}
-  .bristol-card.selected{
-    background:var(--accent-pill);
-    border-color:var(--accent);
-    box-shadow:0 4px 16px rgba(0,122,255,0.14);
-  }
-  .bristol-num{
-    flex-shrink:0;width:32px;height:32px;border-radius:50%;
-    display:flex;align-items:center;justify-content:center;
-    font-size:13.5px;font-weight:700;font-variant-numeric:tabular-nums;
-    background:var(--cell);color:var(--sub);
-    transition:background .2s var(--ease-out), color .2s var(--ease-out);
-  }
-  .bristol-card.selected .bristol-num{background:var(--accent);color:#fff;}
-  .bristol-text{display:flex;flex-direction:column;line-height:1.35;flex:1;}
-  .bristol-header{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:2px;}
-  .bristol-title{font-size:13.5px;font-weight:600;}
-  .level-tag{
-    font-size:11px;font-weight:600;padding:2px 10px;border-radius:9999px;
-    display:inline-block;font-variant-numeric:tabular-nums;
-  }
-  .level-tag.ideal{background:rgba(52,199,89,0.14);color:var(--good);}
-  .level-tag.good{background:var(--cell);color:var(--sub);}
-  .level-tag.warn{background:rgba(255,149,0,0.14);color:var(--warn);}
-  .level-tag.bad{background:rgba(255,59,48,0.14);color:var(--bad);}
-  .bristol-desc{font-size:11.5px;color:var(--sub);}
-
-
-  .chip-row{
-    display:flex;
-    flex-wrap:wrap;
-    gap:9px;
-    margin-bottom:14px;
-  }
-  .chip{
-    padding:10px 18px;
-    border:1px solid var(--card-border);
-    border-radius:9999px;
-    font-size:13.5px;
-    font-weight:500;
-    cursor:pointer;
-    background:var(--cell);
-    backdrop-filter:var(--glass-blur);
-    -webkit-backdrop-filter:var(--glass-blur);
-    color:var(--ink);
-    min-height:42px;
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    box-shadow:0 1px 3px rgba(0,0,0,0.02);
-    transition:transform .16s var(--ease-spring), background .18s var(--ease-out), color .18s var(--ease-out), border-color .18s var(--ease-out), box-shadow .18s var(--ease-out);
-  }
-  .chip:active{transform:scale(0.96);}
-  .chip.selected{
-    background:var(--accent-pill);
-    color:var(--accent);
-    font-weight:600;
-    border-color:var(--accent);
-    box-shadow:0 2px 10px rgba(0,122,255,0.16);
-  }
-  .chip.warn-chip.selected{
-    background:rgba(255,59,48,0.14);
-    color:var(--bad);
-    border-color:var(--bad);
-    box-shadow:0 2px 10px rgba(255,59,48,0.16);
-  }
-
-  textarea{
-    width:100%;
-    max-width:100%;
-    border:1.5px solid var(--line);
-    border-radius:14px;
-    padding:12px 14px;
-    font-size:14px;
-    font-family:inherit;
-    resize:none;
-    background:var(--card);
-    color:var(--ink);
-    transition:border-color .2s var(--ease-out);
-  }
-  textarea:focus{outline:none;border-color:var(--accent);}
-
-  .row-btns{display:flex;gap:10px;margin-top:20px;}
-  .row-btns button{
-    flex:1;
-    padding:14px;
-    border-radius:9999px;
-    border:none;
-    font-size:15px;
-    font-weight:600;
-    cursor:pointer;
-    transition:transform .16s var(--ease-spring), filter .2s var(--ease-out);
-  }
-  .row-btns button:active{transform:scale(0.96);}
-  .save-btn{
-    background:var(--accent);
-    color:#fff;
-    border:none;
-    border-radius:9999px;
-    box-shadow:var(--shadow-btn);
-    font-size:15px;
-    font-weight:600;
-    cursor:pointer;
-    transition:transform .16s var(--ease-spring), filter .2s var(--ease-out);
-  }
-  .cancel-btn{
-    background:var(--cell);
-    color:var(--ink);
-    border:none;
-    border-radius:9999px;
-    font-size:15px;
-    font-weight:600;
-    cursor:pointer;
-    transition:transform .16s var(--ease-spring), filter .2s var(--ease-out);
-  }
-  .save-btn:active, .cancel-btn:active{transform:scale(0.97);}
-  .skip-btn{background:none;color:var(--sub);font-size:12px;text-decoration:underline;padding:6px;}
-
-  .stats-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;}
-  .stat-box{
-    background:var(--cell);
-    border-radius:var(--radius-md);
-    padding:14px 6px;
-    text-align:center;
-    min-width:0;
-    overflow:hidden;
-  }
-  .stat-num{
-    font-size:clamp(14px, 3.8vw, 18px);
-    font-weight:700;
-    letter-spacing:-0.02em;
-    font-variant-numeric:tabular-nums;
-    white-space:nowrap;
-    overflow:hidden;
-    text-overflow:ellipsis;
-    line-height:1.25;
-  }
-  .stat-label{font-size:11px;color:var(--sub);margin-top:4px;white-space:nowrap;}
-
-  .chart{display:flex;align-items:flex-end;gap:4px;height:70px;margin-top:16px;}
-  .chart .bar{
-    flex:1;
-    background:var(--bar);
-    border-radius:4px 4px 2px 2px;
-    min-height:2px;
-    position:relative;
-    transform-origin:bottom;
-    animation:growUp .55s var(--ease-out) both;
-  }
-  .chart-labels{display:flex;gap:4px;margin-top:6px;}
-  .chart-labels span{flex:1;text-align:center;font-size:9px;color:var(--sub);}
-
-  .history-item{
-    padding:18px 20px;
-    border-radius:var(--radius-md);
-    background:var(--card);
-    backdrop-filter:var(--glass-blur);
-    -webkit-backdrop-filter:var(--glass-blur);
-    border:1px solid var(--card-border);
-    margin-bottom:14px;
-    font-size:13px;
-    box-shadow:var(--shadow-card);
-    animation:fadeIn .4s var(--ease-out) both;
-    transition:transform .18s var(--ease-spring), box-shadow .2s var(--ease-out);
-  }
-  .history-item:hover{
-    transform:translateY(-2px);
-    box-shadow:inset 0 1.5px 2px 0 rgba(255,255,255,1), 0 20px 48px rgba(31,38,135,0.10);
-  }
-  .hist-top{display:flex;justify-content:space-between;align-items:center;}
-  .hist-time{font-weight:600;}
-  .hist-meta{color:var(--sub);font-size:11.5px;margin-top:2px;}
-  .hist-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
-  .hist-tag{
-    font-size:11px;
-    font-weight:500;
-    padding:4px 10px;
-    border-radius:20px;
-    background:var(--cell);
-    border:1px solid var(--card-border);
-    color:var(--sub);
-  }
-  .hist-tag.ideal{background:rgba(52,199,89,0.16);color:var(--good);font-weight:600;}
-  .hist-tag.warn{background:var(--tag-warn-bg);color:var(--bad);font-weight:600;}
-  .hist-note{color:var(--sub);font-size:12px;margin-top:8px;line-height:1.45;}
-  .del-btn{
-    background:none;border:none;color:var(--sub);font-size:16px;cursor:pointer;margin-left:6px;
-    width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;
-    transition:background .2s var(--ease-out), color .2s var(--ease-out), transform .16s var(--ease-spring);
-  }
-  .del-btn:hover{background:var(--tag-warn-bg);color:var(--bad);}
-  .del-btn:active{transform:scale(0.85);}
-
-  .section-title{font-size:15.5px;font-weight:700;letter-spacing:-0.01em;margin-bottom:15px;}
-  .section-title .st-sub{font-weight:400;color:var(--sub);font-size:11.5px;margin-left:6px;letter-spacing:0;}
-  .empty{color:var(--sub);font-size:13px;text-align:center;padding:28px 0;}
-
-  .sync-pill{
-    display:inline-flex;
-    align-items:center;
-    gap:6px;
-    padding:3px 10px;
-    border-radius:14px;
-    background:var(--cell);
-    font-size:11px;
-    font-weight:500;
-    color:var(--sub);
-    border:1px solid var(--card-border);
-  }
-  .cloud-status-dot{
-    width:6px;height:6px;border-radius:50%;background:var(--sub);
-    transition:background .2s var(--ease-out);
-  }
-  .cloud-status-dot.active{background:var(--good);box-shadow:0 0 8px rgba(52,199,89,0.7);}
-
-  /* ---------- views & floating tab bar ---------- */
-  .view{display:none;}
-  .view.active{display:block;animation:viewIn .4s var(--ease-out) both;}
-
-  .tabbar{
-    position:fixed;
-    bottom:calc(18px + env(safe-area-inset-bottom,0px));
-    left:50%;
-    transform:translateX(-50%);
-    width:min(calc(100% - 32px), 480px);
-    display:flex;
-    background:var(--tabbar-bg);
-    backdrop-filter:var(--tabbar-blur);
-    -webkit-backdrop-filter:var(--tabbar-blur);
-    border:1px solid var(--tabbar-border);
-    border-radius:36px;
-    box-shadow:var(--tabbar-shadow);
-    padding:6px;
-    gap:6px;
-    z-index:90;
-    transition:background .3s var(--ease-out), border-color .3s var(--ease-out), box-shadow .3s var(--ease-out);
-  }
-  .tabbar button{
-    flex:1;background:none;border:1px solid transparent;cursor:pointer;
-    display:flex;flex-direction:column;align-items:center;gap:3px;
-    color:var(--sub);font-size:11px;font-weight:500;padding:9px 0;
-    border-radius:26px;
-    transition:all .28s var(--ease-spring);
-    position:relative;
-  }
-  .tabbar button .tab-ico{width:22px;height:22px;line-height:1;transition:transform .3s var(--ease-spring);}
-  .tabbar button:active .tab-ico{transform:scale(0.85);}
-  .tabbar button.active{
-    background:var(--tabbar-active-bg);
-    color:var(--accent);
-    font-weight:600;
-    border-color:var(--tabbar-active-border);
-    box-shadow:var(--tabbar-active-shadow);
-  }
-  .tabbar button.active .tab-ico{transform:translateY(-1.5px) scale(1.08);}
-
-  /* ---------- calendar ---------- */
-  .cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
-  .cal-title{font-size:16px;font-weight:700;letter-spacing:-0.01em;}
-  .cal-nav{display:flex;gap:6px;}
-  .cal-nav button, .cal-today{
-    border:1.5px solid var(--line);background:var(--card);border-radius:9999px;
-    padding:7px 14px;font-size:13px;color:var(--ink);cursor:pointer;
-    transition:transform .16s var(--ease-spring), background .2s var(--ease-out);
-  }
-  .cal-nav button:active, .cal-today:active{transform:scale(0.92);background:var(--accent-light);}
-  .cal-today{font-size:12px;color:var(--accent-strong);border-color:var(--accent-light);}
-  .cal-weekdays{display:grid;grid-template-columns:repeat(7,1fr);margin-bottom:6px;}
-  .cal-weekdays span{text-align:center;font-size:11px;color:var(--sub);padding:2px 0;}
-  .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;}
-  .cal-cell{
-    aspect-ratio:1/1;border-radius:11px;padding:4px 0 0;
-    display:flex;flex-direction:column;align-items:center;
-    font-size:12px;color:var(--ink);cursor:pointer;position:relative;
-    border:1.5px solid transparent;background:var(--cell);
-    transition:transform .16s var(--ease-spring), background .2s var(--ease-out), border-color .2s var(--ease-out);
-  }
-  .cal-cell:not(.blank):active{transform:scale(0.9);}
-  .cal-cell.blank{background:none;cursor:default;}
-  .cal-cell.has{background:var(--accent-light);}
-  .cal-cell.today{border-color:var(--accent);}
-  .cal-cell.sel{border-color:var(--ink);}
-  .cal-daynum{font-weight:600;line-height:1.1;}
-  .cal-marks{font-size:11px;line-height:1.05;margin-top:1px;display:flex;flex-direction:column;align-items:center;}
-  .cal-count{
-    position:absolute;top:3px;right:5px;font-size:9px;color:var(--sub);font-weight:700;
-  }
-  .cal-dot{width:7px;height:7px;border-radius:50%;background:var(--bar);display:block;}
-  .cal-dot.warn{background:var(--warn);}
-  .cal-dot.bad{background:var(--bad);}
-  .day-detail{margin-top:18px;}
-  .day-detail-title{font-size:13px;font-weight:700;margin-bottom:8px;}
-
-  /* ---------- stats analytics ---------- */
-  .duo-stat{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
-  .duo-stat .big{font-size:clamp(17px, 4.5vw, 23px);font-weight:700;letter-spacing:-0.02em;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-  .duo-stat .lbl{font-size:12px;color:var(--sub);margin-top:3px;}
-  .duo-stat > div{text-align:center;}
-  .duo-stat > div + div{border-left:1px solid var(--line);}
-
-  .donut-wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap;}
-  .donut{
-    width:120px;height:120px;border-radius:50%;flex-shrink:0;
-    display:flex;align-items:center;justify-content:center;
-    animation:donutIn .6s var(--ease-out) both;
-  }
-  .donut::after{content:'';width:64px;height:64px;background:var(--card);border-radius:50%;}
-  .legend{flex:1;min-width:150px;display:flex;flex-direction:column;gap:7px;}
-  .legend-row{display:flex;align-items:center;gap:8px;font-size:12.5px;animation:fadeIn .5s var(--ease-out) both;}
-  .legend-dot{width:11px;height:11px;border-radius:4px;flex-shrink:0;}
-  .legend-name{flex:1;color:var(--ink);}
-  .legend-val{color:var(--sub);font-variant-numeric:tabular-nums;}
-
-  .meter-row{margin-bottom:13px;}
-  .meter-row:last-child{margin-bottom:0;}
-  .meter-top{display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:5px;}
-  .meter-top .pct{color:var(--sub);font-variant-numeric:tabular-nums;}
-  .meter-track{height:9px;background:var(--accent-light);border-radius:6px;overflow:hidden;}
-  .meter-fill{
-    height:100%;
-    background:var(--bar);
-    border-radius:6px;
-    transform-origin:left;
-    animation:growRight .7s var(--ease-out) both;
-  }
-
-  .histo{display:flex;align-items:flex-end;gap:8px;height:120px;margin-top:8px;}
-  .histo .hcol{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;}
-  .histo .hbar{
-    width:70%;max-width:26px;
-    background:var(--bar);
-    border-radius:5px 5px 2px 2px;min-height:2px;
-    transform-origin:bottom;animation:growUp .55s var(--ease-out) both;
-  }
-  .histo .hval{font-size:10px;color:var(--sub);margin-bottom:2px;font-variant-numeric:tabular-nums;}
-  .histo-labels{display:flex;gap:8px;margin-top:5px;}
-  .histo-labels span{flex:1;text-align:center;font-size:9.5px;color:var(--sub);}
-
-  .area-chart{width:100%;height:130px;display:block;margin-top:6px;}
-  .area-chart polyline{stroke-dasharray:1000;stroke-dashoffset:1000;animation:drawLine 1.1s var(--ease-out) forwards;}
-  .area-chart polygon{opacity:0;animation:fadeIn .8s var(--ease-out) .3s forwards;}
-  .area-chart circle{opacity:0;animation:popIn .4s var(--ease-spring) forwards;}
-  .area-x{display:flex;margin-top:4px;}
-  .area-x span{flex:1;text-align:center;font-size:9.5px;color:var(--sub);}
-
-  /* ---------- health alert & reminder banners (home) ---------- */
-  .health-alert-banner{
-    display:flex;align-items:flex-start;gap:12px;
-    background:var(--banner-bad);color:var(--bad);
-    border:1px solid color-mix(in srgb, var(--bad) 30%, transparent);
-    border-radius:var(--radius-md);padding:14px 16px;margin-bottom:14px;
-    font-size:13px;line-height:1.45;
-    animation:popIn .42s var(--ease-spring) both;
-  }
-  .health-alert-banner.warn{
-    background:var(--banner-warn);color:var(--warn);
-    border-color:color-mix(in srgb, var(--warn) 30%, transparent);
-  }
-  .health-alert-banner .alert-ico{flex-shrink:0;margin-top:2px;display:flex;align-items:center;justify-content:center;}
-  .health-alert-banner .alert-text{flex:1;}
-  .health-alert-banner .alert-title{font-weight:700;margin-bottom:4px;display:flex;align-items:center;gap:6px;font-size:13.5px;}
-  .health-alert-banner .alert-desc{font-size:12px;opacity:0.92;line-height:1.42;}
-  .health-alert-banner .alert-x{background:none;border:none;color:inherit;font-size:18px;cursor:pointer;line-height:1;opacity:.65;padding:0 2px;flex-shrink:0;}
-  .health-alert-banner .alert-x:active{opacity:.3;}
-
-  .reminder-banner{
-    display:flex;align-items:flex-start;gap:12px;
-    background:var(--banner-warn);color:var(--warn);
-    border:1px solid color-mix(in srgb, var(--warn) 25%, transparent);
-    border-radius:var(--radius-md);padding:13px 15px;margin-bottom:14px;
-    font-size:13px;font-weight:500;line-height:1.42;
-    animation:popIn .42s var(--ease-spring) both;
-  }
-  .reminder-banner .rem-ico{flex-shrink:0;margin-top:2px;display:flex;align-items:center;justify-content:center;}
-  .reminder-banner .rem-content{flex:1;}
-  .reminder-banner .rem-title{font-weight:700;font-size:13px;margin-bottom:2px;}
-  .reminder-banner .rem-text{font-size:12px;opacity:0.92;line-height:1.4;}
-  .reminder-x{background:none;border:none;color:inherit;font-size:18px;cursor:pointer;line-height:1;opacity:.65;padding:0 2px;flex-shrink:0;}
-  .reminder-x:active{opacity:.3;}
-
-  /* ---------- datetime input ---------- */
-  .dt-input{
-    width:100%;max-width:100%;border:1.5px solid var(--line);border-radius:14px;padding:10px 11px;
-    font-size:14px;font-family:inherit;background:var(--card);color:var(--ink);
-  }
-  .dt-input:focus{outline:none;border-color:var(--accent);}
-
-  /* ---------- data management card ---------- */
-  .data-hint{font-size:11.5px;color:var(--sub);line-height:1.5;margin-bottom:10px;}
-  .data-btns{display:flex;gap:8px;margin-bottom:8px;}
-  .data-btns button{
-    flex:1;padding:11px 18px;border-radius:9999px;border:1.5px solid var(--line);background:var(--card);
-    font-size:13px;color:var(--ink);cursor:pointer;font-weight:500;
-    transition:transform .16s var(--ease-spring), background .2s var(--ease-out);
-  }
-  .data-btns button:active{transform:scale(0.96);}
-  .data-btns button.data-primary{background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:0 2px 10px rgba(0,122,255,0.22);}
-  .data-btns button.data-danger{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 42%, var(--line));}
-  .install-btn{
-    width:100%;padding:12px 18px;border-radius:9999px;border:1.5px solid var(--accent);
-    background:var(--accent-light);color:var(--accent-strong);font-weight:600;font-size:13px;cursor:pointer;
-  }
-
-  /* ---------- cloud sync card ---------- */
-  .cloud-help-link{color:var(--accent);cursor:pointer;text-decoration:underline;text-underline-offset:2px;}
-  .cloud-help-box{
-    margin:10px 0 14px;padding:12px 13px;border-radius:12px;background:var(--accent-light);
-    font-size:11.5px;line-height:1.6;color:var(--ink);
-  }
-  .cloud-help-box ol{margin:6px 0 0;padding-left:18px;}
-  .cloud-help-box pre{
-    margin:8px 0 0;padding:10px;border-radius:8px;background:var(--card);border:1px solid var(--line);
-    font-size:10.5px;line-height:1.5;white-space:pre-wrap;word-break:break-all;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
-  }
-  .cloud-status-row{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--sub);margin-bottom:10px;}
-  .cloud-status-dot{width:8px;height:8px;border-radius:50%;background:var(--sub);flex-shrink:0;}
-  .cloud-status-dot.ok{background:var(--good);}
-  .cloud-status-dot.err{background:var(--bad);}
-  .cloud-status-dot.syncing{background:var(--accent);animation:pulseDot 1.4s var(--ease-out) infinite;}
-
-  /* ---------- reminder settings ---------- */
-  .reminder-set{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;}
-  .reminder-set select{
-    border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;
-    background:var(--card);color:var(--ink);font-family:inherit;
-  }
-  .switch{position:relative;display:inline-flex;align-items:center;gap:10px;font-size:13.5px;cursor:pointer;}
-  .switch input{position:absolute;opacity:0;width:0;height:0;}
-  .switch .track{width:44px;height:26px;border-radius:13px;background:var(--line);transition:background .22s var(--ease-out);flex-shrink:0;position:relative;}
-  .switch .track::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.28);transition:transform .24s var(--ease-spring);}
-  .switch input:checked + .track{background:var(--accent);}
-  .switch input:checked + .track::after{transform:translateX(18px);}
-
-  /* ---------- history actions (edit + delete) ---------- */
-  .hist-actions{display:flex;align-items:center;gap:2px;flex-shrink:0;}
-  .edit-btn{
-    background:none;border:none;color:var(--sub);cursor:pointer;
-    width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
-    transition:background .2s var(--ease-out), color .2s var(--ease-out), transform .16s var(--ease-spring);
-  }
-  .edit-btn:hover{background:var(--accent-light);color:var(--accent);}
-  .edit-btn:active{transform:scale(0.85);}
-  .edit-btn svg{width:15px;height:15px;}
-
-  /* ---------- modal & bottom sheet ---------- */
-  /* ---------- iOS Bottom Sheet ---------- */
-  .modal-overlay{
-    position:fixed;
-    inset:0;
-    z-index:999;
-    background:rgba(0, 0, 0, 0.48);
-    backdrop-filter:blur(16px);
-    -webkit-backdrop-filter:blur(16px);
-    display:flex;
-    align-items:flex-end;
-    justify-content:center;
-    opacity:0;
-    pointer-events:none;
-    transition:opacity .28s var(--ease-out);
-    touch-action:none;
-    overscroll-behavior:none;
-    -webkit-overflow-scrolling:auto;
-  }
-  .modal-overlay.open{
-    opacity:1;
-    pointer-events:auto;
-  }
-  .modal-sheet{
-    width:100%;
-    max-width:520px;
-    max-height:86dvh;
-    background:var(--card-solid);
-    border:1px solid var(--card-border);
-    border-bottom:none;
-    border-radius:var(--radius-xl) var(--radius-xl) 0 0;
-    box-shadow:var(--shadow-float);
-    display:flex;
-    flex-direction:column;
-    transform:translate3d(0, 100%, 0);
-    -webkit-transform:translate3d(0, 100%, 0);
-    transition:transform .32s cubic-bezier(0.16, 1, 0.3, 1);
-    overflow:hidden;
-    contain:paint;
-    touch-action:none;
-    -webkit-backface-visibility:hidden;
-    backface-visibility:hidden;
-  }
-  .modal-overlay.open .modal-sheet{
-    transform:translate3d(0, 0, 0);
-    -webkit-transform:translate3d(0, 0, 0);
-  }
-  .sheet-header{
-    padding:14px 22px 12px;
-    flex-shrink:0;
-    border-bottom:1px solid var(--line);
-    background:var(--card-solid);
-    touch-action:none;
-    user-select:none;
-    -webkit-user-select:none;
-  }
-  .sheet-handle{
-    width:36px;
-    height:5px;
-    border-radius:2.5px;
-    background:var(--sub-light);
-    margin:0 auto 12px;
-    opacity:0.6;
-    touch-action:none;
-  }
-  .sheet-title-row{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-  }
-  .sheet-title-row h2{
-    font-size:17px;
-    font-weight:700;
-    margin:0;
-    letter-spacing:-0.015em;
-    color:var(--ink);
-  }
-  .sheet-close-btn{
-    width:32px;
-    height:32px;
-    border-radius:50%;
-    border:none;
-    background:var(--cell);
-    color:var(--sub);
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    cursor:pointer;
-    transition:background .2s var(--ease-out), color .2s var(--ease-out), transform .16s var(--ease-spring);
-  }
-  .sheet-close-btn:hover{background:var(--accent-light);color:var(--accent);}
-  .sheet-close-btn:active{transform:scale(0.9);}
-  .sheet-body{
-    padding:20px 22px 28px;
-    overflow-y:auto;
-    overflow-x:hidden !important;
-    overscroll-behavior-y:contain;
-    overscroll-behavior-x:none;
-    touch-action:pan-y;
-    flex:1;
-    -webkit-transform:translateZ(0);
-    transform:translateZ(0);
-    scrollbar-width:none;
-    -ms-overflow-style:none;
-  }
-  .sheet-body::-webkit-scrollbar{
-    display:none;
-    width:0;
-    height:0;
-  }
-  .sheet-footer{
-    padding:14px 22px max(16px, env(safe-area-inset-bottom, 0px));
-    flex-shrink:0;
-    border-top:1px solid var(--line);
-    background:var(--card-solid);
-    display:flex;
-    gap:12px;
-    touch-action:none;
-  }
-  .sheet-footer .cancel-btn{
-    flex:1;
-    margin-top:0;
-    padding:14px 18px;
-    border-radius:9999px;
-    border:none;
-    font-size:15.5px;
-    font-weight:600;
-    cursor:pointer;
-    background:var(--cell);
-    color:var(--ink);
-    transition:transform .16s var(--ease-spring), filter .2s var(--ease-out);
-  }
-  .sheet-footer .save-btn{
-    flex:2;
-    margin-top:0;
-    padding:14px 20px;
-    border-radius:9999px;
-    border:none;
-    font-size:15.5px;
-    font-weight:600;
-    cursor:pointer;
-    background:var(--accent);
-    color:#fff;
-    box-shadow:var(--shadow-btn);
-    transition:transform .16s var(--ease-spring), filter .2s var(--ease-out);
-  }
-  .sheet-footer .cancel-btn:active,
-  .sheet-footer .save-btn:active{
-    transform:scale(0.97);
-  }
-
-  /* ---------- keyframes ---------- */
-  @keyframes cardIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
-  @keyframes viewIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
-  @keyframes panelIn{from{opacity:0;transform:translateY(-6px) scale(0.99);}to{opacity:1;transform:none;}}
-  @keyframes fadeIn{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:none;}}
-  @keyframes popIn{from{opacity:0;transform:scale(0.9);}to{opacity:1;transform:scale(1);}}
-  @keyframes growUp{from{transform:scaleY(0);}to{transform:scaleY(1);}}
-  @keyframes growRight{from{transform:scaleX(0);}to{transform:scaleX(1);}}
-  @keyframes donutIn{from{opacity:0;transform:scale(0.8) rotate(-12deg);}to{opacity:1;transform:none;}}
-  @keyframes drawLine{to{stroke-dashoffset:0;}}
-  @keyframes breathe{0%,100%{opacity:1;}50%{opacity:0.82;}}
-  @keyframes pulseDot{0%{transform:scale(0.85);opacity:0.5;}50%{transform:scale(1.15);opacity:1;}100%{transform:scale(0.85);opacity:0.5;}}
-
-  @media (prefers-reduced-motion: reduce){
-    *,*::before,*::after{
-      animation-duration:0.001ms !important;
-      animation-iteration-count:1 !important;
-      transition-duration:0.001ms !important;
-    }
-  }
-
-  /* PutPut: warm surfaces and a calm, task-first home screen. */
-  :root{
-    --bg-base:#faf5ed;--card:#fffcf8;--card-solid:#fffcf8;--card-border:#ebded2;--glass-blur:none;
-    --ink:#38291f;--ink-secondary:#574236;--sub:#766052;--sub-light:#a99587;
-    --accent:#96512e;--accent-strong:#75402a;--accent-light:#f4e6d8;--accent-pill:#f2dfcc;
-    --line:#e7dace;--cell:#f7eee5;--bar:#ad704d;
-    --tabbar-bg:rgba(255,252,248,.96);--tabbar-border:#e9dbce;--tabbar-blur:blur(16px);
-    --tabbar-shadow:0 12px 32px rgba(96,65,44,.14);--tabbar-active-bg:#f4e6d8;
-    --tabbar-active-border:transparent;--tabbar-active-shadow:none;
-    --shadow-card:none;--shadow-btn:0 5px 12px rgba(140,77,48,.17);--shadow-float:0 14px 35px rgba(65,43,30,.18);
-  }
-  body{padding:calc(28px + env(safe-area-inset-top,0px)) 24px calc(125px + env(safe-area-inset-bottom,0px));}
-  .wrap{max-width:480px}.card{border-radius:20px;padding:22px;margin-bottom:18px;animation:none}
-  .home-welcome h1{font-size:30px;line-height:1.22;letter-spacing:-.035em;margin:0 0 8px}.home-welcome p{font-size:14px;color:var(--sub);line-height:1.6;margin:0 0 15px}.home-sync{margin-bottom:18px}
-  .hero-card{background:#f2e5d5;border-color:#f2e5d5;border-radius:28px;padding:24px}.hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.hero-copy{min-width:0}.since-label{color:#765b49}.since-value{font-size:clamp(25px,8vw,33px);font-weight:700;line-height:1.2;margin:7px 0}.since-time{font-size:13px;color:#765f50;line-height:1.5}
-  .hero-mascot{flex:none;width:100px;height:100px;margin:-6px -7px 0 0;border-radius:50%;background-image:url('putput-expressions.png');background-size:200% 200%;background-position:0 0;mix-blend-mode:multiply}.hero-mascot[data-face="focus"]{background-position:100% 0}.hero-mascot[data-face="happy"]{background-position:0 100%}
-  .log-btn{background:#96512e;border-radius:16px;margin-top:23px;min-height:54px}.log-btn.stop{background:#75402a;box-shadow:var(--shadow-btn)}.manual-link{width:100%;border:0;background:transparent;color:#80543b;padding:0;font-size:14px;font-weight:600;margin-top:15px}
-  .stat-box{background:#f9f2eb}.section-title{font-size:18px}.stats-grid{gap:1px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--line)}.stat-box{border-radius:0;padding:18px 8px}.stat-num{font-size:clamp(16px,4.5vw,22px)}
-  .tabbar{width:min(calc(100% - 36px),444px);bottom:max(8px, env(safe-area-inset-bottom, 0px));border-radius:25px;padding:6px 10px;gap:0}.tabbar button{border-radius:16px}.tabbar button.active .tab-ico{transform:none}
-  .modal-sheet{border-radius:24px 24px 0 0}.sheet-header,.sheet-footer{background:var(--card-solid)}
-  input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),select,textarea{font-size:16px !important}
-  :focus-visible{outline:3px solid #a95f38;outline-offset:3px}::selection{background:#e9c9ad;color:#38291f}
-  @media (prefers-color-scheme:dark){
-    :root{--bg-base:#211b18;--card:#302722;--card-solid:#302722;--card-border:#4e4038;--ink:#f8efe6;--ink-secondary:#e8d8ca;--sub:#d0bcad;--sub-light:#a48f80;--accent:#eca979;--accent-strong:#f3c09a;--accent-light:#49352b;--accent-pill:#5c4030;--line:#58483d;--cell:#3b302a;--bar:#daa37c;--tabbar-bg:rgba(48,39,34,.96);--tabbar-border:#5d4b3f;--tabbar-active-bg:#5c4030;--tabbar-active-border:transparent;--tabbar-active-shadow:none}
-    :root{--bad:#ff9a8b;--warn:#ffc383;--good:#98d9a8} .save-btn,.sheet-footer .save-btn,.data-btns button.data-primary,.bristol-card.selected .bristol-num{color:#2d1c14}
-    .hero-card{background:#47352a;border-color:#47352a}.since-label,.since-time{color:#e3cabb}.hero-mascot{mix-blend-mode:normal}.log-btn{color:#fff9f4}.manual-link{color:#f3c09a}.stat-box{background:#382d27}
-  }
-  @media(max-width:350px){body{padding-left:16px;padding-right:16px}.hero-mascot{width:76px;height:76px}.hero-card{padding:20px}}
-
-
-  /* Motion gives feedback to the action, and respects system preferences. */
-  .home-welcome p{margin-bottom:22px}
-  .sync-issue{display:block;margin:-8px 0 16px;padding:7px 10px;border:0;border-radius:10px;background:var(--banner-warn);color:var(--ink);font-size:12px;text-align:left;cursor:pointer}
-  .sync-issue[hidden]{display:none}
-  .bristol-card{text-align:left;color:var(--ink);font:inherit;width:100%}
-  .cal-cell{font-family:inherit;min-width:0}
-  .tabbar button{transition:background-color .2s ease,color .2s ease,transform .22s cubic-bezier(.2,.8,.2,1)}
-  .tabbar button:active{transform:scale(.94)}
-  .tabbar button.tap-feedback{animation:nav-tap .36s cubic-bezier(.2,.8,.2,1)}
-  @keyframes nav-tap{0%{transform:scale(.94)}55%{transform:scale(1.06)}100%{transform:scale(1)}}
-  .log-btn,.save-btn,.cancel-btn,.manual-link,.quick-log-btn,.chip,.bristol-card,.cal-cell:not(.blank){touch-action:manipulation}
-  .log-btn,.save-btn,.cancel-btn,.quick-log-btn,.chip,.bristol-card,.cal-cell{transition:transform .22s cubic-bezier(.2,.85,.25,1.18),background-color .18s ease,border-color .18s ease,box-shadow .18s ease}
-  .log-btn:active,.save-btn:active,.cancel-btn:active,.quick-log-btn:active{transform:scale(.97)}
-  .view.active{animation:view-enter .22s ease-out both}
-  @keyframes view-enter{from{opacity:.88;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
-  .hero-mascot[data-face="focus"],.hero-mascot[data-face="happy"]{animation:mascot-settle .42s cubic-bezier(.2,.85,.25,1.18)}
-  @keyframes mascot-settle{0%{transform:scale(.94) translateY(3px)}65%{transform:scale(1.025) translateY(-2px)}100%{transform:scale(1) translateY(0)}}
-  .modal-sheet{transition:transform .3s cubic-bezier(.2,.8,.2,1)}
-  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important}}
-
-</style>
+<link rel="stylesheet" href="styles.css?v=3">
+<!-- Per-deployment settings (Supabase URL/key etc). Copy config.example.js to config.js. -->
+<script src="config.js"></script>
 </head>
 <body>
-<div class="wrap">
+<main class="auth-gate" id="authGate" aria-labelledby="authTitle">
+  <div class="auth-mascot" role="img" aria-label="PutPut 吉祥物，平静微笑"></div>
+  <h1 id="authTitle">PutPut</h1>
+  <p>轻松记录排便，了解自己的肠道节奏。<br>你的记录只属于你自己。</p>
+  <button type="button" class="google-btn" id="googleSignInBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg><span>使用 Google 登录</span></button>
+  <div class="auth-error" id="authError" role="alert" hidden></div>
+  <p class="auth-fine">登录后，记录会安全保存到你的账号，并在你的设备间同步。</p>
+</main>
 
+<div class="wrap">
   <!-- ============ HOME VIEW ============ -->
   <div class="view active" id="viewHome">
     <div class="home-welcome"><h1>今天也慢慢来。</h1><p>记录一下，了解自己的日常节奏。</p></div>
@@ -960,7 +43,7 @@
 
     <div class="health-alert-banner" id="healthAlertBanner" style="display:none;">
       <div class="alert-ico" id="healthAlertIco">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
       </div>
       <div class="alert-text">
         <div class="alert-title" id="healthAlertTitle">异常排便预警</div>
@@ -971,7 +54,7 @@
 
     <div class="reminder-banner" id="reminderBanner" style="display:none;">
       <div class="rem-ico">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px;color:var(--warn);"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
       </div>
       <div class="rem-content">
         <div class="rem-title">规律排便提醒</div>
@@ -992,31 +75,22 @@
 
       <button class="log-btn" id="startBtn">开始</button>
       <button type="button" class="cancel-timer-btn" id="cancelTimerBtn" style="display:none;">取消计时</button>
-      <button type="button" class="manual-link" id="manualLink">手动补录</button>
+      <button type="button" class="link-btn" id="manualLink">手动补录</button>
 
       <div class="panel" id="insightPanel">
         <div class="insight-banner" id="insightBanner"></div>
         <ul class="insight-notes" id="insightNotes"></ul>
         <div class="insight-disclaimer">参考 Bristol 分级及个人记录趋势</div>
-        <button class="log-btn" id="insightDoneBtn" style="margin-top:16px;">完成</button>
+        <button class="log-btn" id="insightDoneBtn">完成</button>
       </div>
     </div>
 
     <div class="card">
-      <div class="section-title">本周概览</div>
+      <div class="section-title">本周</div>
       <div class="stats-grid">
-        <div class="stat-box">
-          <div class="stat-num" id="statCount7">0</div>
-          <div class="stat-label">近7天次数</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-num" id="statAvgInterval">-</div>
-          <div class="stat-label">平均间隔</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-num" id="statAvgDuration">-</div>
-          <div class="stat-label">平均用时</div>
-        </div>
+        <div class="stat-box"><div class="stat-num" id="statCount7">0</div><div class="stat-label">近7天次数</div></div>
+        <div class="stat-box"><div class="stat-num" id="statAvgInterval">-</div><div class="stat-label">平均间隔</div></div>
+        <div class="stat-box"><div class="stat-num" id="statAvgDuration">-</div><div class="stat-label">平均用时</div></div>
       </div>
       <div class="chart" id="chart"></div>
       <div class="chart-labels" id="chartLabels"></div>
@@ -1025,7 +99,7 @@
     <div class="card">
       <div class="section-title">最近记录</div>
       <div id="historyList"></div>
-      <a class="view-all-link" id="homeViewAll" style="display:none;">在日历里查看全部 →</a>
+      <a class="view-all-link" id="homeViewAll" style="display:none;">在日历里查看全部</a>
     </div>
   </div>
 
@@ -1123,146 +197,56 @@
 
   <!-- ============ SETTINGS VIEW ============ -->
   <div class="view" id="viewSettings">
-    <h1>系统设置</h1>
-    <div class="sub">同步、提醒与数据</div>
+    <h1>设置</h1>
+    <div class="sub">账户、提醒与数据</div>
 
-    <!-- 1. 提醒设置 -->
-    <div class="card">
-      <div class="section-title">排便规律提醒</div>
-      <div class="data-hint">超期健康提醒与连续异常预警，支持系统锁屏唤醒。</div>
+    <div class="group-label">账户</div>
+    <div class="group" id="cloudCard">
+      <div class="row account-row">
+        <div class="avatar" id="accountAvatar" aria-hidden="true">·</div>
+        <div class="row-main">
+          <div class="account-email" id="cloudAccountText">已登录</div>
+          <div class="row-desc"><span class="cloud-status-dot" id="cloudStatusDot"></span><span id="cloudSyncStatus">尚未同步</span></div>
+        </div>
+      </div>
+      <button type="button" class="row" id="cloudSyncNowBtn"><span class="row-main">立即同步</span></button>
+      <button type="button" class="row" id="cloudSignOutBtn"><span class="row-main danger">退出登录</span></button>
+    </div>
+    <div class="footnote">记录只属于你的 Google 账号，其他用户无法查看。</div>
 
-      <div class="reminder-set" style="margin-top:14px;">
-        <label class="switch">
-          <input type="checkbox" id="reminderToggle">
-          <span class="track"></span>
-          <span>超期规律提醒</span>
-        </label>
-        <select id="reminderThreshold">
-          <option value="24">超过 1 天 (24h)</option>
-          <option value="36">超过 1.5 天 (36h)</option>
-          <option value="48">超过 2 天 (48h)</option>
-          <option value="72">超过 3 天 (72h)</option>
-          <option value="96">超过 4 天 (96h)</option>
+    <div class="group-label">提醒</div>
+    <div class="group">
+      <label class="row"><div class="row-main"><div class="row-title">超期排便提醒</div><div class="row-desc">太久没有记录时提醒你</div></div><span class="switch"><input type="checkbox" id="reminderToggle"><span class="track"></span></span></label>
+      <div class="row"><div class="row-main"><div class="row-title">提醒时间</div></div>
+        <select id="reminderThreshold" aria-label="超过多久提醒">
+          <option value="24">超过 1 天</option>
+          <option value="36">超过 1.5 天</option>
+          <option value="48">超过 2 天</option>
+          <option value="72">超过 3 天</option>
+          <option value="96">超过 4 天</option>
         </select>
       </div>
-
-      <div class="reminder-set" style="margin-top:14px;">
-        <label class="switch">
-          <input type="checkbox" id="healthAlertToggle" checked>
-          <span class="track"></span>
-          <span>连续异常预警</span>
-        </label>
-        <span class="st-sub" style="font-size:12px;color:var(--sub);">便秘与腹泻识别</span>
-      </div>
-
-      <div id="pushStatusRow" style="margin-top:14px;padding:9px 12px;border-radius:10px;background:var(--cell);display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--sub);">
-        <span id="pushStatusDot" style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#9ca3af;flex-shrink:0;"></span>
-        <span id="pushStatusText" style="flex:1;">正在检查系统推送能力...</span>
-      </div>
-
-      <div id="iosPushBanner" style="display:none;margin-top:10px;padding:9px 12px;border-radius:8px;background:var(--accent-light);border:1px solid var(--line);color:var(--ink-secondary);font-size:12px;line-height:1.45;">
-        📱 <b>锁屏通知提示</b>：若需锁屏亮屏提醒，请通过 Safari「添加到主屏幕」并在桌面打开。
-      </div>
+      <label class="row"><div class="row-main"><div class="row-title">连续异常预警</div><div class="row-desc">识别连续便秘或腹泻</div></div><span class="switch"><input type="checkbox" id="healthAlertToggle" checked><span class="track"></span></span></label>
     </div>
+    <div class="push-status"><span id="pushStatusDot"></span><span id="pushStatusText">正在检查系统推送能力…</span></div>
+    <div id="iosPushBanner" style="display:none;">锁屏通知提示：请先用 Safari「添加到主屏幕」，再从桌面打开 PutPut。</div>
 
-    <!-- 2. 云端同步 -->
-    <div class="card" id="cloudCard">
-      <div class="section-title">云端同步</div>
-      <div class="data-hint">跨设备自动同步记录。</div>
-
-      <div id="cloudSignedInStep" style="display:none;margin-top:12px;">
-        <div class="cloud-status-row" style="margin-bottom:12px;">
-          <span class="cloud-status-dot" id="cloudStatusDot"></span>
-          <span id="cloudAccountText" style="font-weight:500;color:var(--ink);">已连接云端</span>
-        </div>
-        <div class="data-btns">
-          <button id="cloudSyncNowBtn" class="data-primary">立即同步</button>
-          <button id="cloudSignOutBtn">断开连接</button>
-        </div>
-      </div>
-
-      <div id="cloudLoginStep" style="display:none;margin-top:12px;">
-        <div class="data-hint" style="color:var(--warn);margin-bottom:8px;">云端未连接。先在「高级与调试工具」填入你自己的 Supabase 配置，再登录：</div>
-        <input type="email" id="cloudEmailInput" class="dt-input" placeholder="you@example.com" autocapitalize="off" autocorrect="off">
-        <input type="password" id="cloudPasswordInput" class="dt-input" placeholder="输入密码" autocomplete="current-password" style="margin-top:8px;">
-        <div class="data-btns" style="margin-top:8px;">
-          <button id="cloudDirectLoginBtn" class="data-primary">登录 / 注册</button>
-        </div>
-        <details style="margin-top:12px;font-size:12px;color:var(--sub);">
-          <summary style="cursor:pointer;">邮箱验证码登录</summary>
-          <div style="margin-top:10px;">
-            <div class="data-btns" style="margin-top:8px;">
-              <button id="cloudSendOtpBtn">发送邮箱验证码</button>
-            </div>
-            <div id="cloudOtpStep" style="display:none;margin-top:8px;">
-              <input type="text" id="cloudOtpInput" class="dt-input" placeholder="6位验证码" inputmode="numeric">
-              <div class="data-btns" style="margin-top:8px;">
-                <button id="cloudVerifyOtpBtn" class="data-primary">验证并登录</button>
-              </div>
-            </div>
-          </div>
-        </details>
-      </div>
+    <div class="group-label">数据</div>
+    <div class="group">
+      <button type="button" class="row" id="exportBtn"><span class="row-main">导出表格 (CSV)</span></button>
+      <button type="button" class="row" id="backupBtn"><span class="row-main">备份 (JSON)</span></button>
+      <button type="button" class="row" id="restoreBtn"><span class="row-main">恢复 (JSON)</span></button>
+      <button type="button" class="row" id="clearBtn"><span class="row-main danger">清空所有记录</span></button>
     </div>
+    <div class="footnote" id="backupHint"></div>
+    <div class="footnote" id="persistHint"></div>
+    <button type="button" id="installBtn" class="install-btn" style="display:none;">安装到主屏幕</button>
+    <input type="file" id="restoreInput" accept="application/json,.json" style="display:none;">
 
-    <!-- 3. 本地数据管理 -->
-    <div class="card">
-      <div class="section-title">本地数据管理</div>
-      <div class="data-hint" id="backupHint"></div>
-      <div class="data-hint" id="persistHint"></div>
-      <div class="data-btns">
-        <button id="exportBtn" class="data-primary">导出表格 (CSV)</button>
-        <button id="backupBtn">备份 (JSON)</button>
-        <button id="restoreBtn">恢复 (JSON)</button>
-      </div>
-      <div style="margin-top:12px;text-align:right;">
-        <button id="clearBtn" class="data-danger" style="background:none;border:none;color:var(--bad);font-size:12px;cursor:pointer;padding:4px 8px;">清空所有本地数据</button>
-      </div>
-      <button id="installBtn" class="install-btn" style="display:none;margin-top:8px;">安装到主屏幕</button>
-      <input type="file" id="restoreInput" accept="application/json,.json" style="display:none;">
+    <div class="group-label">关于</div>
+    <div class="group">
+      <div class="row"><div class="row-main">PutPut</div><div class="row-value">2.0</div></div>
     </div>
-
-    <!-- 4. 高级与调试工具 (默认折叠收纳在最底部) -->
-    <details id="advancedDevDetails" style="margin:24px auto 16px;text-align:center;font-size:12px;color:var(--sub);max-width:400px;">
-      <summary style="cursor:pointer;padding:6px;user-select:none;opacity:0.6;">高级与调试工具</summary>
-      
-      <div class="card" style="margin-top:12px;text-align:left;border-style:dashed;">
-        <div class="section-title" style="font-size:13px;">推送调试工具</div>
-        <div class="data-hint" style="font-size:11.5px;">用于测试苹果 APNs 链路与设备凭证排查。</div>
-
-        <div class="data-btns" style="margin-top:10px;">
-          <button id="testImmediatePushBtn" class="data-primary" style="font-size:12px;padding:7px 10px;">立即发送 APNs 测试</button>
-          <button id="testLockscreenPushBtn" style="font-size:12px;padding:7px 10px;">锁屏测试 (5s后)</button>
-        </div>
-
-        <div style="margin-top:8px;display:flex;gap:8px;">
-          <button id="copyPushSubBtn" style="flex:1;font-size:11px;background:none;border:1px dashed var(--line);color:var(--sub);padding:5px 8px;border-radius:8px;cursor:pointer;">复制推送凭证</button>
-          <button id="configRelayBtn" style="font-size:11px;background:none;border:1px dashed var(--line);color:var(--sub);padding:5px 8px;border-radius:8px;cursor:pointer;">配置中继</button>
-        </div>
-
-        <div id="relayConfigPanel" style="display:none;margin-top:10px;padding:8px;border-radius:8px;background:var(--cell);">
-          <label class="field-label" style="font-size:11px;margin-top:0;">中继服务器 URL (Cloudflare Worker):</label>
-          <input type="url" id="relayUrlInput" placeholder="https://your-push-relay.your-account.workers.dev" style="width:100%;margin-top:4px;padding:6px 8px;font-size:11.5px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);box-sizing:border-box;">
-          <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px;">
-            <button id="saveRelayBtn" class="data-primary" style="font-size:11px;padding:4px 8px;">保存</button>
-          </div>
-        </div>
-
-        <details id="cloudCustomDetails" style="margin-top:12px;font-size:11px;color:var(--sub);">
-          <summary style="cursor:pointer;">自定义 Supabase 后端</summary>
-          <div style="margin-top:8px;">
-            <span class="field-label" style="font-size:11px;margin-top:4px;">Supabase URL</span>
-            <input type="text" id="cloudUrlInput" class="dt-input" style="font-size:11.5px;padding:6px 8px;" placeholder="https://xxxx.supabase.co" autocapitalize="off" autocorrect="off">
-            <span class="field-label" style="font-size:11px;margin-top:6px;">anon key</span>
-            <input type="text" id="cloudKeyInput" class="dt-input" style="font-size:11.5px;padding:6px 8px;" placeholder="eyJhbGc..." autocapitalize="off" autocorrect="off">
-            <div class="data-btns" style="margin-top:8px;">
-              <button id="cloudSaveCfgBtn" class="data-primary" style="font-size:11px;padding:4px 8px;">保存配置</button>
-              <button id="cloudRestoreDefaultCfgBtn" style="font-size:11px;padding:4px 8px;">清除配置</button>
-            </div>
-          </div>
-        </details>
-      </div>
-    </details>
   </div>
 
 </div>
@@ -1290,7 +274,7 @@
       <input type="datetime-local" id="timeInput" class="dt-input">
 
       <span class="field-label">用时时长</span>
-      <div class="field-hint">计时完成会自动填入，也可手动输入分秒</div>
+      <div class="field-hint">计时完成会自动填入，也可手动输入</div>
       <div class="duration-fields">
         <div class="duration-field">
           <input aria-label="用时：分钟" type="number" id="durMinInput" min="0" step="1" inputmode="numeric" placeholder="0">
@@ -1306,6 +290,8 @@
       <div class="field-hint">国际标准 Bristol 7 型分类，Type 3 与 4 最为理想健康</div>
       <div class="bristol-list" id="bristolGrid"></div>
 
+      <details class="more-details">
+        <summary>更多细节（可选）</summary>
       <span class="field-label">分量</span>
       <div class="field-hint">少 (约 100g) / 适中 (约 200g) / 多 (约 300g)</div>
       <div class="chip-row" id="amountRow"></div>
@@ -1337,6 +323,7 @@
       <label class="field-label" for="noteInput">备注</label>
       <div class="field-hint">可补充当日饮水、饮食或特殊体感细节</div>
       <textarea id="noteInput" rows="2" placeholder="输入其他细节…"></textarea>
+      </details>
     </div>
     <div class="sheet-footer">
       <button type="button" class="cancel-btn" id="sheetFooterCancelBtn">取消</button>
@@ -1371,7 +358,23 @@
   document.addEventListener(type, event => event.preventDefault(), {passive:false});
 });
 
-const STORAGE_KEY = 'bm_tracker_records_v2';
+const LEGACY_STORAGE_KEY = 'bm_tracker_records_v2';   // before accounts: one shared list per device
+const USER_STORAGE_PREFIX = 'bm_tracker_records_v3:'; // now one local cache per signed-in user
+function currentUserId(){
+  try{ const sess = JSON.parse(localStorage.getItem('bm_cloud_session') || 'null'); return (sess && sess.user_id) || null; }
+  catch(e){ return null; }
+}
+function recordsKey(){ const id = currentUserId(); return id ? USER_STORAGE_PREFIX + id : null; }
+function loadRecords(){
+  const key = recordsKey();
+  if(!key) return [];
+  try{ const list = JSON.parse(localStorage.getItem(key) || '[]'); return Array.isArray(list) ? list : []; }
+  catch(e){ return []; }
+}
+function saveLocalRecords(){
+  const key = recordsKey();
+  if(key) localStorage.setItem(key, JSON.stringify(records));
+}
 const TIMER_KEY = 'bm_tracker_active_timer';
 
 const BRISTOL = [
@@ -1416,7 +419,7 @@ const COLOR_INFO = {
   '鲜红/带血': {level:'bad', tip:'鲜红或带血可能是痔疮等常见原因,但也可能提示下消化道出血,如果持续或量较大,建议尽快就医。'}
 };
 
-let records = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+let records = loadRecords();
 let activeTimer = JSON.parse(localStorage.getItem(TIMER_KEY) || 'null');
 let timerInterval = null;
 
@@ -1456,7 +459,7 @@ function resetForm(){
 resetForm();
 
 function saveRecords(){
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+  saveLocalRecords();
   if(typeof CloudSync !== 'undefined') CloudSync.scheduleSync();
   if(typeof WebPushManager !== 'undefined' && reminderCfg && reminderCfg.enabled) {
     WebPushManager.syncSchedule(reminderCfg.hours);
@@ -2236,7 +1239,7 @@ function renderHistory(){
     viewAll.style.display = 'none';
     return;
   }
-  sorted.slice(0,5).forEach((r,i)=>{
+  sorted.slice(0,3).forEach((r,i)=>{
     const item = buildHistoryItem(r, fmtDate(r.ts));
     item.style.animationDelay = (i*50) + 'ms';
     list.appendChild(item);
@@ -2587,7 +1590,7 @@ document.getElementById('exportBtn').onclick = ()=>{
 };
 
 document.getElementById('clearBtn').onclick = ()=>{
-  if(confirm('确定要清空所有记录吗?此操作无法撤销,建议先导出备份。')){
+  if(confirm('确定要清空所有记录吗？云端的记录也会一并删除，此操作无法撤销，建议先导出备份。')){
     if(typeof CloudSync !== 'undefined') CloudSync.addTombstones(records.map(r=>r.id));
     records = [];
     saveRecords();
@@ -2673,19 +1676,20 @@ async function requestPersist(){
 }
 
 /* ---------- cloud sync (optional, backed by your own Supabase project) ---------- */
-const CLOUD_CFG_KEY = 'bm_cloud_cfg';
 const CLOUD_SESSION_KEY = 'bm_cloud_session';
 const CLOUD_LAST_SYNC_KEY = 'bm_cloud_last_sync';
 const CLOUD_TOMBSTONES_KEY = 'bm_cloud_tombstones';
 
 // Fill these in the app (Advanced -> Custom Supabase backend). Never commit real keys.
-const DEFAULT_CLOUD_CFG = {
-  url: '',
-  anonKey: ''
+// Deployment settings come from config.js (see config.example.js). Nothing secret lives in this file.
+const APP_CONFIG = Object.assign({supabaseUrl:'', supabaseAnonKey:'', pushRelayUrl:'', vapidPublicKey:''}, window.PUTPUT_CONFIG || {});
+const CLOUD_CFG = {
+  url: String(APP_CONFIG.supabaseUrl || '').replace(/\/+$/, ''),
+  anonKey: String(APP_CONFIG.supabaseAnonKey || '')
 };
 
 const CloudSync = {
-  cfg: JSON.parse(localStorage.getItem(CLOUD_CFG_KEY) || 'null') || DEFAULT_CLOUD_CFG,
+  cfg: CLOUD_CFG,
   session: JSON.parse(localStorage.getItem(CLOUD_SESSION_KEY) || 'null'),
   syncing: false,
   syncTimer: null,
@@ -2693,16 +1697,6 @@ const CloudSync = {
   isConfigured(){ return !!(this.cfg && this.cfg.url && this.cfg.anonKey); },
   isSignedIn(){ return !!(this.session && this.session.access_token); },
 
-  saveCfg(url, anonKey){
-    this.cfg = { url: url.replace(/\/+$/, ''), anonKey };
-    localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify(this.cfg));
-  },
-  clearCfg(){
-    this.cfg = null; this.session = null;
-    localStorage.removeItem(CLOUD_CFG_KEY);
-    localStorage.removeItem(CLOUD_SESSION_KEY);
-    localStorage.removeItem(CLOUD_LAST_SYNC_KEY);
-  },
   saveSession(session){
     this.session = session;
     localStorage.setItem(CLOUD_SESSION_KEY, JSON.stringify(session));
@@ -2711,6 +1705,7 @@ const CloudSync = {
     this.session = null;
     localStorage.removeItem(CLOUD_SESSION_KEY);
     localStorage.removeItem(CLOUD_LAST_SYNC_KEY);
+    if(typeof applyAuthState === 'function') setTimeout(applyAuthState, 0);
   },
 
   getTombstones(){ return JSON.parse(localStorage.getItem(CLOUD_TOMBSTONES_KEY) || '[]'); },
@@ -2729,84 +1724,38 @@ const CloudSync = {
     catch(_){ return res.statusText; }
   },
 
-  async signInDirect(email, password){
-    if(!email || !password) throw new Error('请输入完整的邮箱与密码');
-    if(!this.cfg || !this.cfg.url || !this.cfg.anonKey){
-      throw new Error('请先在「高级与调试工具 → 自定义 Supabase 后端」填写 URL 和 anon key');
+  // Google is the only way in. Supabase hosts the OAuth flow and sends us back with a session in the URL hash.
+  signInWithGoogle(){
+    if(!this.isConfigured()){
+      throw new Error('还没有配置云端：请先创建 config.js（参见 README）。');
     }
-    const authUrl = `${this.cfg.url}/auth/v1/token?grant_type=password`;
-    let res = await fetch(authUrl, {
-      method:'POST',
-      headers:{'Content-Type':'application/json', apikey:this.cfg.anonKey},
-      body: JSON.stringify({email, password})
+    const back = encodeURIComponent(location.origin + location.pathname);
+    location.href = `${this.cfg.url}/auth/v1/authorize?provider=google&redirect_to=${back}`;
+  },
+
+  // Runs on load: picks up the session after Google redirects back. Resolves true when a new session was saved.
+  async handleOAuthRedirect(){
+    const hash = new URLSearchParams(location.hash.replace(/^#/, ''));
+    const query = new URLSearchParams(location.search);
+    const failure = hash.get('error_description') || query.get('error_description');
+    const access = hash.get('access_token');
+    if(!failure && !access) return false;
+    history.replaceState(null, '', location.pathname);
+    if(failure) throw new Error(failure.replace(/\+/g, ' '));
+    if(!this.isConfigured()) return false;
+    const res = await fetch(`${this.cfg.url}/auth/v1/user`, {
+      headers:{ apikey:this.cfg.anonKey, Authorization:'Bearer ' + access }
     });
-
-    if(!res.ok){
-      const signUpUrl = `${this.cfg.url}/auth/v1/signup`;
-      const signUpRes = await fetch(signUpUrl, {
-        method:'POST',
-        headers:{'Content-Type':'application/json', apikey:this.cfg.anonKey},
-        body: JSON.stringify({email, password})
-      });
-      if(!signUpRes.ok){
-        throw new Error(await this._errText(signUpRes));
-      }
-      const signUpData = await signUpRes.json();
-      if(signUpData.access_token){
-        res = { ok: true, json: async () => signUpData };
-      } else {
-        res = await fetch(authUrl, {
-          method:'POST',
-          headers:{'Content-Type':'application/json', apikey:this.cfg.anonKey},
-          body: JSON.stringify({email, password})
-        });
-      }
-    }
-
     if(!res.ok) throw new Error(await this._errText(res));
-    const data = await res.json();
+    const user = await res.json();
     this.saveSession({
-      access_token: data.access_token,
-      refresh_token: data.refresh_token,
-      expires_at: Date.now() + (data.expires_in || 3600)*1000,
-      email: (data.user && data.user.email) || email,
-      user_id: data.user && data.user.id
+      access_token: access,
+      refresh_token: hash.get('refresh_token'),
+      expires_at: Date.now() + (parseInt(hash.get('expires_in'), 10) || 3600)*1000,
+      email: user.email,
+      user_id: user.id
     });
-  },
-
-  async autoSignInDirect(){
-    if(this.isSignedIn()){
-      if(typeof renderCloudStep === 'function') renderCloudStep();
-      this.fullSync();
-      return;
-    }
-    // No stored credentials: user signs in manually via the login form.
-  },
-
-  async sendOtp(email){
-    const res = await fetch(`${this.cfg.url}/auth/v1/otp`, {
-      method:'POST',
-      headers:{'Content-Type':'application/json', apikey:this.cfg.anonKey},
-      body: JSON.stringify({email, create_user:true})
-    });
-    if(!res.ok) throw new Error(await this._errText(res));
-  },
-
-  async verifyOtp(email, token){
-    const res = await fetch(`${this.cfg.url}/auth/v1/verify`, {
-      method:'POST',
-      headers:{'Content-Type':'application/json', apikey:this.cfg.anonKey},
-      body: JSON.stringify({email, token, type:'email'})
-    });
-    if(!res.ok) throw new Error(await this._errText(res));
-    const data = await res.json();
-    this.saveSession({
-      access_token: data.access_token,
-      refresh_token: data.refresh_token,
-      expires_at: Date.now() + (data.expires_in || 3600)*1000,
-      email: (data.user && data.user.email) || email,
-      user_id: data.user && data.user.id
-    });
+    return true;
   },
 
   async ensureFreshToken(){
@@ -2912,7 +1861,7 @@ const CloudSync = {
     });
     if(changed){
       records = Object.values(localById).sort((a,b)=> b.ts - a.ts);
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+      saveLocalRecords();
     }
     return changed;
   },
@@ -2930,9 +1879,11 @@ const CloudSync = {
       this.syncing = false;
       this.updateUI('ok');
       if(changed) renderAll();
+      return true;
     }catch(err){
       this.syncing = false;
       this.updateUI('err', err && err.message);
+      return false;
     }
   },
 
@@ -2956,8 +1907,8 @@ const CloudSync = {
         dot.classList.add('err');
         text.textContent = '同步失败: ' + (errMsg || '网络错误') + ' (会自动重试)';
       } else {
-        dot.classList.add('ok');
         const last = parseInt(localStorage.getItem(CLOUD_LAST_SYNC_KEY) || '0', 10);
+        if(last) dot.classList.add('ok');
         text.textContent = last ? ('已同步: ' + fmtDate(last)) : '尚未同步';
       }
     }
@@ -2971,113 +1922,65 @@ const CloudSync = {
 };
 
 function renderCloudStep(){
-  const loginStep = document.getElementById('cloudLoginStep');
-  const signedInStep = document.getElementById('cloudSignedInStep');
-  const urlInput = document.getElementById('cloudUrlInput');
-  const keyInput = document.getElementById('cloudKeyInput');
-  if(urlInput && CloudSync.cfg) urlInput.value = CloudSync.cfg.url || '';
-  if(keyInput && CloudSync.cfg) keyInput.value = CloudSync.cfg.anonKey || '';
+  const email = (CloudSync.session && CloudSync.session.email) || '';
+  const accEl = document.getElementById('cloudAccountText');
+  if(accEl) accEl.textContent = email || '已登录';
+  const av = document.getElementById('accountAvatar');
+  if(av) av.textContent = (email.charAt(0) || '·').toUpperCase();
+  if(CloudSync.isSignedIn()) CloudSync.updateUI('idle');
+}
 
-  if(!CloudSync.isSignedIn()){
-    if(loginStep) loginStep.style.display = 'block';
-    if(signedInStep) signedInStep.style.display = 'none';
-  } else {
-    if(loginStep) loginStep.style.display = 'none';
-    if(signedInStep) signedInStep.style.display = 'block';
-    const accEl = document.getElementById('cloudAccountText');
-    if(accEl) accEl.textContent = '已连接云端: ' + (CloudSync.session.email || '');
-    CloudSync.updateUI('idle');
+function showAuthError(msg){
+  const el = document.getElementById('authError');
+  if(!el) return;
+  el.textContent = msg || '';
+  el.hidden = !msg;
+}
+
+// One-time: records saved on this device before accounts existed can be imported into the signed-in account.
+function importLegacyRecords(){
+  const uid = currentUserId();
+  const raw = localStorage.getItem(LEGACY_STORAGE_KEY);
+  if(!uid || !raw || localStorage.getItem('bm_legacy_asked:' + uid)) return;
+  let legacy;
+  try{ legacy = JSON.parse(raw); }catch(e){ return; }
+  const valid = Array.isArray(legacy) ? legacy.filter(r=> r && typeof r.ts === 'number') : [];
+  if(valid.length === 0){ localStorage.removeItem(LEGACY_STORAGE_KEY); return; }
+  localStorage.setItem('bm_legacy_asked:' + uid, '1');
+  if(!confirm(`这台设备上有 ${valid.length} 条登录前保存的记录。要导入到当前账号吗？`)) return;
+  const byId = {};
+  records.forEach(r=> byId[String(r.id)] = r);
+  valid.forEach(r=>{ if(!byId[String(r.id)]) byId[String(r.id)] = r; });
+  records = Object.values(byId).sort((a,b)=> b.ts - a.ts);
+  saveRecords();
+  localStorage.removeItem(LEGACY_STORAGE_KEY);
+}
+
+// Single place that decides what the user sees: the welcome/sign-in gate, or their own data.
+function applyAuthState(){
+  const signedIn = CloudSync.isSignedIn();
+  document.body.classList.toggle('auth-locked', !signedIn);
+  if(!signedIn){
+    records = [];
+    if(!CloudSync.isConfigured()) showAuthError('还没有配置云端：请先创建 config.js（参见 README）。');
+    return;
   }
+  showAuthError('');
+  records = loadRecords();
+  importLegacyRecords();
+  renderCloudStep();
+  renderTimerUI();
+  renderAll();
+  CloudSync.fullSync();
 }
 
 function setupCloudUI(){
-  const saveCfgBtn = document.getElementById('cloudSaveCfgBtn');
-  if(saveCfgBtn){
-    saveCfgBtn.onclick = ()=>{
-      const url = document.getElementById('cloudUrlInput').value.trim();
-      const key = document.getElementById('cloudKeyInput').value.trim();
-      if(!url || !key){ alert('请填写完整的 URL 和 anon key。'); return; }
-      if(!/^https:\/\/.+/.test(url)){ alert('URL 格式看起来不对,应该类似 https://xxxx.supabase.co'); return; }
-      CloudSync.saveCfg(url, key);
-      renderCloudStep();
-      CloudSync.autoSignInDirect();
-    };
-  }
-
-  const restoreDefaultBtn = document.getElementById('cloudRestoreDefaultCfgBtn');
-  if(restoreDefaultBtn){
-    restoreDefaultBtn.onclick = ()=>{
-      CloudSync.clearCfg();
-      CloudSync.cfg = { ...DEFAULT_CLOUD_CFG };
-      renderCloudStep();
-      alert('已清除 Supabase 配置');
-    };
-  }
-
-  const sendOtpBtn = document.getElementById('cloudSendOtpBtn');
-  if(sendOtpBtn){
-    sendOtpBtn.onclick = async ()=>{
-      const email = document.getElementById('cloudEmailInput').value.trim();
-      if(!email){ alert('请输入邮箱'); return; }
-      sendOtpBtn.disabled = true; sendOtpBtn.textContent = '发送中…';
-      try{
-        await CloudSync.sendOtp(email);
-        document.getElementById('cloudOtpStep').style.display = 'block';
-        sendOtpBtn.textContent = '重新发送';
-      }catch(err){
-        alert('发送失败:' + (err.message || '请检查项目 URL / key 是否正确'));
-        sendOtpBtn.textContent = '发送验证码';
-      }
-      sendOtpBtn.disabled = false;
-    };
-  }
-
-  const verifyOtpBtn = document.getElementById('cloudVerifyOtpBtn');
-  if(verifyOtpBtn){
-    verifyOtpBtn.onclick = async ()=>{
-      const email = document.getElementById('cloudEmailInput').value.trim();
-      const token = document.getElementById('cloudOtpInput').value.trim();
-      if(!token){ alert('请输入验证码'); return; }
-      verifyOtpBtn.disabled = true; verifyOtpBtn.textContent = '验证中…';
-      try{
-        await CloudSync.verifyOtp(email, token);
-        renderCloudStep();
-        CloudSync.fullSync();
-      }catch(err){
-        alert('验证失败:' + (err.message || '验证码不对或已过期'));
-      }
-      verifyOtpBtn.disabled = false; verifyOtpBtn.textContent = '验证并登录';
-    };
-  }
-
-  function formatCloudError(err){
-    const msg = (err && err.message) || '';
-    if(/over_email_send_rate_limit|rate limit|email not confirmed/i.test(msg)){
-      return 'Supabase 邮件确认功能尚未关闭！\n\n请进入 Supabase 控制台 -> Authentication -> Providers -> Email -> 将「Confirm email」切换为 OFF (关闭) 并保存。\n关闭后即可真正免验证码一秒直连。';
-    }
-    if(/load failed|failed to fetch|networkerror/i.test(msg)){
-      return '无法连接 Supabase 服务器。可能是你的项目已被 Supabase 自动暂停 (Paused)，请登录 supabase.com 点击 "Restore project" 解冻项目。';
-    }
-    if(/weak_password/i.test(msg)){
-      return 'Supabase 密码长度至少需要 6 位。';
-    }
-    return msg || '网络或密码错误';
-  }
-
-  const directBtn = document.getElementById('cloudDirectLoginBtn');
-  if(directBtn){
-    directBtn.onclick = async ()=>{
-      directBtn.disabled = true; directBtn.textContent = '连接中…';
-      try{
-        const email = document.getElementById('cloudEmailInput').value.trim();
-        const pw = document.getElementById('cloudPasswordInput').value;
-        await CloudSync.signInDirect(email, pw);
-        renderCloudStep();
-        CloudSync.fullSync();
-      }catch(err){
-        alert('连接失败:\n' + formatCloudError(err));
-      }
-      directBtn.disabled = false; directBtn.textContent = '登录 / 注册';
+  const googleBtn = document.getElementById('googleSignInBtn');
+  if(googleBtn){
+    googleBtn.onclick = ()=>{
+      showAuthError('');
+      try{ CloudSync.signInWithGoogle(); }
+      catch(err){ showAuthError(err.message); }
     };
   }
 
@@ -3086,28 +1989,30 @@ function setupCloudUI(){
 
   const signOutBtn = document.getElementById('cloudSignOutBtn');
   if(signOutBtn){
-    signOutBtn.onclick = ()=>{
+    signOutBtn.onclick = async ()=>{
+      if(!confirm('退出登录？这台设备上的记录会被清除，云端的记录会保留。')) return;
+      const synced = await CloudSync.fullSync();
+      if(synced === false && !confirm('最近一次同步失败，退出会丢失还没同步的记录。仍要退出吗？')) return;
+      const key = recordsKey();
+      if(key) localStorage.removeItem(key);
+      localStorage.removeItem(TIMER_KEY);
+      localStorage.removeItem(CLOUD_TOMBSTONES_KEY);
+      activeTimer = null;
       CloudSync.signOut();
-      renderCloudStep();
     };
   }
 
-  renderCloudStep();
-  if(CloudSync.isSignedIn()) {
-    CloudSync.fullSync();
-  } else if(CloudSync.isConfigured()) {
-    CloudSync.autoSignInDirect();
-  }
+  const syncPill = document.getElementById('cloudSyncStatusPill');
+  if(syncPill) syncPill.onclick = ()=> document.querySelector('.tabbar button[data-view="viewSettings"]').click();
 }
 
 /* ---------- reminder & health alert engine ---------- */
 function saveReminderCfg(){ localStorage.setItem(REMINDER_KEY, JSON.stringify(reminderCfg)); }
 
 const NOTIF_THROTTLE_KEY = 'bm_last_notif_ts';
-const VAPID_PUBLIC_KEY = 'BESInMhTogu5qLjgz9f8jyMhG2pQRBGYU12USMTFJXrel-L1Ubm-8IQF_MO3lLmREp1_anGdOf1K7Msc-wq4g-g';
+const VAPID_PUBLIC_KEY = String(APP_CONFIG.vapidPublicKey || '');
 const PUSH_SUB_KEY = 'putput_push_subscription';
-const PUSH_RELAY_KEY = 'putput_push_relay_url';
-const DEFAULT_PUSH_RELAY_URL = ''; // set in app: Advanced -> 配置中继
+const PUSH_RELAY_URL = String(APP_CONFIG.pushRelayUrl || '');
 
 function urlBase64ToUint8Array(base64String) {
   const padding = '='.repeat((4 - base64String.length % 4) % 4);
@@ -3161,6 +2066,7 @@ const WebPushManager = {
 
     let sub = await reg.pushManager.getSubscription();
     if (!sub) {
+      if (!VAPID_PUBLIC_KEY) throw new Error('未配置推送密钥 (vapidPublicKey)');
       const convertedKey = urlBase64ToUint8Array(VAPID_PUBLIC_KEY);
       sub = await reg.pushManager.subscribe({
         userVisibleOnly: true,
@@ -3171,7 +2077,7 @@ const WebPushManager = {
     return sub;
   },
   async syncSchedule(hours) {
-    const relayUrl = (localStorage.getItem(PUSH_RELAY_KEY) || DEFAULT_PUSH_RELAY_URL).trim();
+    const relayUrl = PUSH_RELAY_URL.trim();
     if (!relayUrl) return;
     const sub = await this.getSubscription();
     if (!sub) return;
@@ -3357,18 +2263,9 @@ function setupReminderUI(){
   const toggle = document.getElementById('reminderToggle');
   const sel = document.getElementById('reminderThreshold');
   const healthToggle = document.getElementById('healthAlertToggle');
-  const testImmediateBtn = document.getElementById('testImmediatePushBtn');
-  const testLockBtn = document.getElementById('testLockscreenPushBtn');
-  const copySubBtn = document.getElementById('copyPushSubBtn');
-  const configRelayBtn = document.getElementById('configRelayBtn');
-  const relayPanel = document.getElementById('relayConfigPanel');
-  const relayUrlInput = document.getElementById('relayUrlInput');
-  const saveRelayBtn = document.getElementById('saveRelayBtn');
-
   if(toggle) toggle.checked = !!reminderCfg.enabled;
   if(sel) sel.value = String(reminderCfg.hours);
   if(healthToggle) healthToggle.checked = reminderCfg.healthAlerts !== false;
-  if(relayUrlInput) relayUrlInput.value = localStorage.getItem(PUSH_RELAY_KEY) || DEFAULT_PUSH_RELAY_URL;
 
   updatePushStatusUI();
 
@@ -3406,109 +2303,6 @@ function setupReminderUI(){
       saveReminderCfg();
       healthAlertDismissed = false;
       checkHealthAlerts();
-    };
-  }
-
-  const triggerTestPush = async (delaySeconds, btnElement) => {
-    try {
-      const sub = await WebPushManager.subscribe();
-      updatePushStatusUI();
-
-      const relayUrl = (localStorage.getItem(PUSH_RELAY_KEY) || DEFAULT_PUSH_RELAY_URL).trim();
-      if(relayUrl){
-        const originalText = btnElement.textContent;
-        btnElement.disabled = true;
-        btnElement.textContent = delaySeconds > 0 ? '5秒倒计时...' : '发送中...';
-
-        const sorted = [...records].sort((a,b)=>b.ts-a.ts);
-        const last = sorted[0];
-        const top3 = sorted.slice(0, 3);
-        const isAllHard = top3.length >= 3 && top3.every(r => r.bristol && r.bristol <= 2);
-        const isAllLoose = top3.length >= 3 && top3.every(r => r.bristol && r.bristol >= 6);
-        const recent7 = records.filter(r => Date.now() - r.ts <= 7 * 86400000);
-        const bloodCount = recent7.filter(r => (r.symptoms||[]).includes('厕纸带血') || r.color === '鲜红/带血').length;
-
-        let healthCondition = 'normal';
-        if(bloodCount >= 2) healthCondition = 'blood';
-        else if(isAllHard || (last && last.bristol <= 2)) healthCondition = 'hard';
-        else if(isAllLoose || (last && last.bristol >= 6)) healthCondition = 'loose';
-
-        const res = await fetch(`${relayUrl.replace(/\/+$/, '')}/api/test-push`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            subscription: sub,
-            delaySeconds,
-            lastRecordTs: last ? last.ts : null,
-            healthCondition,
-            lastBristol: last ? last.bristol : null,
-            hours: reminderCfg.hours || 48
-          })
-        });
-        const data = await res.json();
-        btnElement.disabled = false;
-        btnElement.textContent = originalText;
-        if(data.success && data.apnsStatus === 201){
-          alert('🎉 苹果 APNs 推送成功 (状态码 201)！\n\n已成功向你的 iPhone 投递系统级通知。');
-        } else {
-          alert('推送中继返回: ' + (data.apnsStatus ? `APNs状态 ${data.apnsStatus}` : (data.error || JSON.stringify(data))));
-        }
-      } else {
-        const subText = JSON.stringify(sub);
-        if(navigator.clipboard && navigator.clipboard.writeText){
-          await navigator.clipboard.writeText(subText);
-        }
-        alert('已成功生成并复制本设备推送凭证 (PushSubscription)！\n\n【测试方法】\n1. 在电脑 Mac 终端直接运行:\n   node scripts/send_push.js --delay 5\n2. 5 秒内按手机电源键锁屏，即可亲眼见证 APNs 唤醒亮屏！\n\n【云端自动化】\n你也可以在下方「中继配置」填入部署好的 Cloudflare Worker 地址，实现随时随地一键锁屏推送。');
-      }
-    } catch(err){
-      alert('启用推送失败: ' + err.message);
-      updatePushStatusUI();
-    }
-  };
-
-  if(testImmediateBtn){
-    testImmediateBtn.onclick = () => triggerTestPush(0, testImmediateBtn);
-  }
-
-  if(testLockBtn){
-    testLockBtn.onclick = () => {
-      alert('5 秒倒计时即将开始！点击确定后，请立刻按电源键锁屏。');
-      triggerTestPush(5, testLockBtn);
-    };
-  }
-
-  if(copySubBtn){
-    copySubBtn.onclick = async ()=>{
-      try {
-        const sub = await WebPushManager.subscribe();
-        const json = JSON.stringify(sub, null, 2);
-        if(navigator.clipboard && navigator.clipboard.writeText){
-          await navigator.clipboard.writeText(json);
-          alert('✅ 已将本设备 PushSubscription JSON 复制到剪贴板！');
-        } else {
-          prompt('请手动复制下方 PushSubscription JSON:', json);
-        }
-      } catch(e){
-        alert('获取推送凭证失败: ' + e.message);
-      }
-    };
-  }
-
-  if(configRelayBtn && relayPanel){
-    configRelayBtn.onclick = ()=>{
-      relayPanel.style.display = relayPanel.style.display === 'none' ? 'block' : 'none';
-    };
-  }
-
-  if(saveRelayBtn && relayUrlInput){
-    saveRelayBtn.onclick = ()=>{
-      const val = relayUrlInput.value.trim();
-      localStorage.setItem(PUSH_RELAY_KEY, val);
-      alert(val ? '✅ 中继服务器 URL 已保存！' : 'ℹ️ 已清除中继配置，将使用本地/复制凭证模式。');
-      if(relayPanel) relayPanel.style.display = 'none';
-      if(val && reminderCfg.enabled){
-        WebPushManager.syncSchedule(reminderCfg.hours);
-      }
     };
   }
 
@@ -3563,6 +2357,10 @@ renderAll();
 updateBackupHint();
 setupReminderUI();
 setupCloudUI();
+applyAuthState();
+CloudSync.handleOAuthRedirect()
+  .then(ok=>{ if(ok) applyAuthState(); })
+  .catch(err=> showAuthError('Google 登录失败：' + (err.message || err)));
 requestPersist();
 handleUrlActions();
 

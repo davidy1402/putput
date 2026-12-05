@@ -1,8 +1,9 @@
-const CACHE_NAME = 'putput-v27';
+const CACHE_NAME = 'putput-v28';
 
 const PRECACHE_ASSETS = [
   './',
   './index.html',
+  './styles.css?v=3',
   './bm-tracker.html',
   './manifest.json?v=2',
   './icon-v2-192.png',
@@ -46,6 +47,22 @@ self.addEventListener('fetch', (event) => {
   // Cross-origin requests (e.g. Supabase, CDNs) always hit network
   if (new URL(event.request.url).origin !== self.location.origin) {
     event.respondWith(fetch(event.request));
+    return;
+  }
+
+  // Deployment config: always try the network first so edits apply, fall back to cache offline
+  if (new URL(event.request.url).pathname.endsWith('/config.js')) {
+    event.respondWith(
+      fetch(event.request)
+        .then((res) => {
+          if (res && res.status === 200) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match(event.request))
+    );
     return;
   }
 
