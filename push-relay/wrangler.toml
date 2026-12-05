@@ -8,12 +8,12 @@ crons = ["*/30 * * * *"]
 # To persist subscriptions across cron jobs, create a KV namespace:
 # wrangler kv:namespace create PUTPUT_KV
 # and uncomment below:
-# [[kv_namespaces]]
-# binding = "PUTPUT_KV"
-# id = "<YOUR_KV_NAMESPACE_ID>"
+[[kv_namespaces]]
+binding = "PUTPUT_KV"
+id = "c4fa1f903dc34a5283d55551692d1203"
 
 # Non-secret VAPID settings. Generate keys: npx web-push generate-vapid-keys
 # Then: wrangler secret put VAPID_PRIVATE_KEY
 [vars]
-VAPID_PUBLIC_KEY = ""
-VAPID_SUBJECT = "mailto:you@example.com"
+VAPID_PUBLIC_KEY = "BMLb2NFbwB65_WeRKPR44thj8BUkdWrx4S-cGKZETKlJPlm4OX_Nd9TGpRSLUW6UlbBwQz_-83-NCmqLoLfW0T0"
+VAPID_SUBJECT = "mailto:davidyongjiawei@gmail.com"
