@@ -38,8 +38,8 @@ No build tools, Node modules, or compilation required: runs natively in any mode
 
 ```bash
 # Clone the repository
-git clone https://github.com/davidy1402/loglog.git
-cd loglog
+git clone https://github.com/davidy1402/putput.git
+cd putput
 
 
 # Serve locally (required for Service Worker HTTPS/localhost security requirement)
